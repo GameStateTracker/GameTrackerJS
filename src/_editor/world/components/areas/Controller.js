@@ -35,7 +35,6 @@ export default class Controller_Areas extends ComponentController {
             DataManager.writeEntity("Area", newName, {});
             setTimeout(() => {
                 treeEl.selectItemByRefPath(["areas", newName]);
-                ComponentController.setSelection(["areas", newName]);
             }, 0);
         });
         /* --- */
@@ -45,7 +44,6 @@ export default class Controller_Areas extends ComponentController {
                 event.preventDefault();
                 const {entityName} = event.data;
                 treeEl.selectItemByRefPath(["areas", entityName]);
-                ComponentController.setSelection(["areas", entityName]);
             });
         }
     }

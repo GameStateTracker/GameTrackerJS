@@ -35,7 +35,6 @@ export default class Controller_Exits extends ComponentController {
             DataManager.writeEntity("Exit", newName, {});
             setTimeout(() => {
                 treeEl.selectItemByRefPath(["exits", newName]);
-                ComponentController.setSelection(["exits", newName]);
             }, 0);
         });
         /* --- */
@@ -45,7 +44,6 @@ export default class Controller_Exits extends ComponentController {
                 event.preventDefault();
                 const {entityName} = event.data;
                 treeEl.selectItemByRefPath(["exits", entityName]);
-                ComponentController.setSelection(["exits", entityName]);
             });
         }
     }

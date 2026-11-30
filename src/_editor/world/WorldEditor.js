@@ -222,7 +222,6 @@ class WorldEditor extends CustomElement {
             if (currentEditorPath.length > 1) {
                 this.switchDetailEditor();
                 this.#structureEditorTreeEl.selectItemByRefPath([currentEditorPath[0]]);
-                ComponentController.setSelection([currentEditorPath[0]]);
             } else {
                 await this.reloadDetailEditor();
             }

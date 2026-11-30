@@ -95,7 +95,7 @@ export default class FilterInput extends AbstractFormElement {
         await BusyIndicatorManager.busy();
         this.#filterConfig = [];
         for (const category in config) {
-            for (const name of config[category]) {
+            for (const name in config[category]) {
                 this.#filterConfig.push({
                     category,
                     name

@@ -130,7 +130,7 @@ export default class EditorForm_Locations_Entry extends CustomElement {
 
         for (const category in this.#filterConfig) {
             res.filter[category] = {};
-            for (const key of this.#filterConfig[category]) {
+            for (const key in this.#filterConfig[category]) {
                 res.filter[category][key] = data?.filter?.[category]?.[key] ?? true;
             }
         }
