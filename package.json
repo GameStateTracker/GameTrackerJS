@@ -3,7 +3,7 @@
   "version": "0.14.1",
   "description": "Framework for GameTrackers",
   "author": "Denis Weiß (ZidArgs)",
-  "license": "MIT",
+  "license": "LGPL-3.0",
   "homepage": "https://github.com/GameStateTracker/GameTrackerJS",
   "repository": {
     "type": "git",
