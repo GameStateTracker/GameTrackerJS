@@ -1,0 +1,17 @@
+/*!
+ * GameTrackerJS-Icons v0.0.1
+ * License: SIL Open Font License v1.1
+ */
+
+@font-face {
+    font-family: "GameTrackerJS-Icons";
+    src: url("font/GameTrackerJS-Icons.eot?t=1796169855579");
+    src: url("font/GameTrackerJS-Icons.eot?t=1796169855579#iefix") format("embedded-opentype"),
+        url("font/GameTrackerJS-Icons.woff2?t=1796169855579") format("woff2"),
+        url("font/GameTrackerJS-Icons.woff?t=1796169855579") format("woff"),
+        url("font/GameTrackerJS-Icons.ttf?t=1796169855579") format("truetype"),
+        url("font/GameTrackerJS-Icons.svg?t=1796169855579") format("svg");
+    font-weight: normal;
+    font-style: normal;
+}
+

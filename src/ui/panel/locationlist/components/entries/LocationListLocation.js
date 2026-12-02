@@ -76,12 +76,12 @@ export default class LocationListLocation extends LocationListEntry {
     }
 
     applyDefaultValues() {
-        super.applyDefaultValues("/images/icons/location.svg");
+        super.applyDefaultValues("/images/icons/location.png");
         this.applyItem();
     }
 
     applyStateValues(state) {
-        super.applyStateValues(state, "/images/icons/location.svg");
+        super.applyStateValues(state, "/images/icons/location.png");
         this.applyItem(state.itemData);
     }
 

@@ -89,7 +89,7 @@ export default class ExitChoice extends ContextMenuManagerMixin(StateDataEventMa
         /* badge */
         const badge = this.shadowRoot.getElementById("badge");
         if (badge instanceof Badge) {
-            badge.typeIcon = "/images/icons/entrance.svg";
+            badge.typeIcon = "/images/icons/entrance.png";
             badge.setFilterData({});
         }
         /* visible */
@@ -103,7 +103,7 @@ export default class ExitChoice extends ContextMenuManagerMixin(StateDataEventMa
         /* badge */
         const badge = this.shadowRoot.getElementById("badge");
         if (badge instanceof Badge) {
-            badge.typeIcon = state.props.icon ?? "/images/icons/entrance.svg";
+            badge.typeIcon = state.props.icon ?? "/images/icons/entrance.png";
             badge.setFilterData(state.props.filter);
         }
         /* visible */

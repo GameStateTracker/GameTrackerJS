@@ -13,12 +13,12 @@ import ExitBindingContextMenu from "../../../../ctxmenu/ExitBindingContextMenu.j
 
 const TPL = new HTMLTemplate(`
 <div id="canenter">
-    <img src="/images/icons/entrance.svg" />
+    <img src="/images/icons/entrance.png" />
 </div>
 <div id="area" class="textarea">
     <emc-i18n-label id="value"></emc-i18n-label>
     <div id="entrances">
-        <img src="/images/icons/entrance.svg" />
+        <img src="/images/icons/entrance.png" />
     </div>
     <div id="hint"></div>
     <div id="tags"></div>
@@ -244,7 +244,7 @@ export default class WorldMapExit extends WorldMapMarkedEntry {
     }
 
     applyDefaultValues() {
-        super.applyDefaultValues("/images/icons/entrance.svg");
+        super.applyDefaultValues("/images/icons/entrance.png");
         /* can enter */
         const markerEl = this.shadowRoot.getElementById("marker");
         const canenterEl = this.shadowRoot.getElementById("canenter");
@@ -259,7 +259,7 @@ export default class WorldMapExit extends WorldMapMarkedEntry {
     }
 
     applyStateValues(state) {
-        super.applyStateValues(state, "/images/icons/entrance.svg");
+        super.applyStateValues(state, "/images/icons/entrance.png");
         /* can enter */
         const markerEl = this.shadowRoot.getElementById("marker");
         const canenterEl = this.shadowRoot.getElementById("canenter");
@@ -358,7 +358,7 @@ export default class WorldMapExit extends WorldMapMarkedEntry {
             hintEl.innerHTML = "";
             if (hint) {
                 const el_icon = document.createElement("img");
-                el_icon.src = `images/icons/area_${hint}.svg`;
+                el_icon.src = `images/icons/area_${hint}.png`;
                 hintEl.append(el_icon);
             }
         }

@@ -1,0 +1,5 @@
+## do NOT use images from application inside framework
+- create a modus to use images with default images stored inside this framework
+  - maybe needs special ui class to do this
+  - somehow resolve the url to these images
+    - alternatively pack these images as data url or similar

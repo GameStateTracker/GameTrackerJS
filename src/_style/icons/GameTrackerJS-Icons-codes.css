@@ -1,0 +1,10 @@
+/*!
+ * GameTrackerJS-Icons v0.0.1
+ * License: SIL Open Font License v1.1
+ */
+
+.gt-icon-::before { content: "\00A0"; }
+.gt-icon-access-available::before { content: "\e000"; }
+.gt-icon-access-opened::before { content: "\e001"; }
+.gt-icon-access-possible::before { content: "\e002"; }
+.gt-icon-access-unavailable::before { content: "\e003"; }

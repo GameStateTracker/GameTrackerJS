@@ -5,6 +5,7 @@ import "@emcjs/fe/ui/icon/Icon.js";
 import FilterResource from "../data/resource/FilterResource.js";
 import SettingsObserver from "../util/observer/SettingsObserver.js";
 import BadgeFilterIconHandler from "../util/handler/BadgeFilterIconHandler.js";
+import "./icon/FontIcon.js";
 import TPL from "./Badge.js.html" assert {type: "html"};
 import STYLE from "./Badge.js.css" assert {type: "css"};
 
@@ -20,7 +21,7 @@ const ACCESS_VALUES = [
 
 export default class Badge extends EventTargetListenerElementMixin(CustomElement) {
 
-    #colorBlindEl;
+    #accessEl;
 
     #filtersEl;
 
@@ -49,14 +50,14 @@ export default class Badge extends EventTargetListenerElementMixin(CustomElement
             this.#filtersEl.style.display = event.value ? "" : "none";
         });
         /* --- */
-        this.#colorBlindEl = this.shadowRoot.getElementById("access");
-        if (this.#colorBlindEl != null) {
-            this.#colorBlindEl.style.display = colorBlindObserver.value ? "" : "none";
+        this.#accessEl = this.shadowRoot.getElementById("access");
+        if (this.#accessEl != null) {
+            this.#accessEl.style.display = colorBlindObserver.value ? "" : "none";
         }
         this.switchEventTarget("colorBlind", colorBlindObserver);
         this.setEventTargetListener("colorBlind", "change", (event) => {
-            if (this.#colorBlindEl != null) {
-                this.#colorBlindEl.style.display = event.value ? "" : "none";
+            if (this.#accessEl != null) {
+                this.#accessEl.style.display = event.value ? "" : "none";
             }
         });
         /* --- */
@@ -99,11 +100,11 @@ export default class Badge extends EventTargetListenerElementMixin(CustomElement
                     }
                 } break;
                 case "access": {
-                    if (this.#colorBlindEl != null) {
+                    if (this.#accessEl != null) {
                         if (ACCESS_VALUES.indexOf(newValue) >= 0) {
-                            this.#colorBlindEl.src = `images/icons/access_${newValue}.svg`;
+                            this.#accessEl.icon = `access-${newValue}`;
                         } else {
-                            this.#colorBlindEl.src = "";
+                            this.#accessEl.icon = "";
                         }
                     }
                 } break;

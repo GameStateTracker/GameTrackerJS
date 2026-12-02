@@ -15,7 +15,7 @@ import "../../../../../state/world/area/OverworldState.js";
 
 const TPL = new HTMLTemplate(`
 <div id="entrances">
-    <img src="/images/icons/entrance.svg" />
+    <img src="/images/icons/entrance.png" />
 </div>
 <div id="hint"></div>
 `);
@@ -126,13 +126,13 @@ export default class WorldListArea extends BaseClass {
     }
 
     applyDefaultValues() {
-        super.applyDefaultValues("/images/icons/area.svg");
+        super.applyDefaultValues("/images/icons/area.png");
         /* hint */
         this.applyHint();
     }
 
     applyStateValues(state) {
-        super.applyStateValues(state, "/images/icons/area.svg");
+        super.applyStateValues(state, "/images/icons/area.png");
         /* hint */
         this.applyHint(state.hint);
     }
@@ -161,7 +161,7 @@ export default class WorldListArea extends BaseClass {
             hintEl.innerHTML = "";
             if (hint) {
                 const el_icon = document.createElement("img");
-                el_icon.src = `images/icons/area_${hint}.svg`;
+                el_icon.src = `images/icons/area_${hint}.png`;
                 hintEl.append(el_icon);
             }
         }
