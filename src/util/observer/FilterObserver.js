@@ -1,7 +1,7 @@
-import ObservableStorageObserver from "@emcjs/core/util/observer/data/storage/ObservableStorageObserver.js";
+import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
 import FilterStorage from "../../savestate/storage/FilterStorage.js";
 
-export default class FilterObserver extends ObservableStorageObserver {
+export default class FilterObserver extends BufferedStorageObserver {
 
     constructor(key) {
         super(FilterStorage, key);

@@ -1,4 +1,4 @@
-import ObservableStorageObserver from "@emcjs/core/util/observer/data/storage/ObservableStorageObserver.js";
+import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
 import EntityState from "@emcjs/core/data/state/entity/EntityState.js";
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
 import Savestate from "../../../savestate/Savestate.js";
@@ -28,7 +28,7 @@ export default class OverworldState extends EntityState {
         super(ref, props);
 
         /* VALUES */
-        const areaActiveListsObserver = new ObservableStorageObserver(STORAGES.areaActiveLists, ref);
+        const areaActiveListsObserver = new BufferedStorageObserver(STORAGES.areaActiveLists, ref);
         this.#activeList = areaActiveListsObserver.value;
         areaActiveListsObserver.onChange((event) => {
             this.activeList = event.value;

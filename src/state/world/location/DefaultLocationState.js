@@ -2,7 +2,7 @@ import {mix} from "@emcjs/core/mixin/Mixin.js";
 import EntityState from "@emcjs/core/data/state/entity/EntityState.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {immute} from "@emcjs/core/data/Immutable.js";
-import ObservableStorageObserver from "@emcjs/core/util/observer/data/storage/ObservableStorageObserver.js";
+import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import Savestate from "../../../savestate/Savestate.js";
 import Logic from "../../../util/logic/Logic.js";
@@ -69,13 +69,13 @@ export default class DefaultLocationState extends BaseClass {
         super(ref, props);
 
         /* VALUES */
-        const locationsObserver = new ObservableStorageObserver(STORAGES.locations, ref);
+        const locationsObserver = new BufferedStorageObserver(STORAGES.locations, ref);
         this.#value = locationsObserver.value;
         locationsObserver.onChange((event) => {
             this.value = event.value;
         });
 
-        const locationItemsObserver = new ObservableStorageObserver(STORAGES.locationItems, ref);
+        const locationItemsObserver = new BufferedStorageObserver(STORAGES.locationItems, ref);
         this.#item = locationItemsObserver.value;
         locationItemsObserver.onChange((event) => {
             this.item = event.value;

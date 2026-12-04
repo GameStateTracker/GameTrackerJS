@@ -1,6 +1,4 @@
-// frameworks
-import IDBStorage from "@emcjs/core/data/storage/IDBStorage.js";
-
+import IDBStorage from "@emcjs/fe/data/storage/IDBStorage.js";
 import VersionData from "../data/VersionData.js";
 import SavestateConverter from "./SavestateConverter.js";
 import FilterStorage from "./storage/FilterStorage.js";

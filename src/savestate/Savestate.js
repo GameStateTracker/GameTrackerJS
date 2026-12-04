@@ -1,5 +1,5 @@
 import AppState from "@emcjs/core/data/state/AppState.js";
-import ObservableDefaultValueStorage from "@emcjs/core/data/storage/observable/ObservableDefaultValueStorage.js";
+import BufferedDefaultValueStorage from "@emcjs/core/data/storage/buffered/BufferedDefaultValueStorage.js";
 import {isValidDate} from "@emcjs/core/util/helper/CheckType.js";
 import OptionsStorage from "./storage/OptionsStorage.js";
 import FilterStorage from "./storage/FilterStorage.js";
@@ -25,12 +25,12 @@ class Savestate extends AppState {
         this.registerStorage("options", OptionsStorage);
         this.registerStorage("filter", FilterStorage, "persistedchange");
         this.registerStorage("startItems", StartItemsStorage);
-        this.registerStorage("items", new ObservableDefaultValueStorage(0));
-        this.registerStorage("exitBindings", new ObservableDefaultValueStorage(""));
-        this.registerStorage("areaHints", new ObservableDefaultValueStorage(""));
-        this.registerStorage("areaActiveLists", new ObservableDefaultValueStorage());
-        this.registerStorage("locationItems", new ObservableDefaultValueStorage(""));
-        this.registerStorage("locations", new ObservableDefaultValueStorage(false));
+        this.registerStorage("items", new BufferedDefaultValueStorage(0));
+        this.registerStorage("exitBindings", new BufferedDefaultValueStorage(""));
+        this.registerStorage("areaHints", new BufferedDefaultValueStorage(""));
+        this.registerStorage("areaActiveLists", new BufferedDefaultValueStorage());
+        this.registerStorage("locationItems", new BufferedDefaultValueStorage(""));
+        this.registerStorage("locations", new BufferedDefaultValueStorage(false));
     }
 
     clone() {

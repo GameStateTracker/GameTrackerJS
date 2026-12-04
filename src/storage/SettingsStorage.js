@@ -1,7 +1,5 @@
-import ObservableIDBProxyStorage from "@emcjs/core/data/storage/observable/ObservableIDBProxyStorage.js";
+import BufferedIDBProxyStorage from "@emcjs/fe/data/storage/buffered/BufferedIDBProxyStorage.js";
 import TrackerSettingsConfigHandler from "../util/settings/TrackerSettingsConfigHandler.js";
-
-// TODO sync data to other page instances
 
 const defaultValues = TrackerSettingsConfigHandler.defaultValues;
 
@@ -29,7 +27,7 @@ function convertOldHotkeys(string) {
     return res;
 }
 
-class AppSettingsStorage extends ObservableIDBProxyStorage {
+class AppSettingsStorage extends BufferedIDBProxyStorage {
 
     constructor() {
         super("settings");

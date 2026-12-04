@@ -1,9 +1,6 @@
-// frameworks
-import ObservableIDBProxyStorage from "@emcjs/core/data/storage/observable/ObservableIDBProxyStorage.js";
+import BufferedIDBProxyStorage from "@emcjs/fe/data/storage/buffered/BufferedIDBProxyStorage.js";
 
-// TODO sync data to other page instances
-
-class AppParameterStorage extends ObservableIDBProxyStorage {
+class AppParameterStorage extends BufferedIDBProxyStorage {
 
     constructor() {
         super("parameter");

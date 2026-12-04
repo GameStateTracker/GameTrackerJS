@@ -1,6 +1,6 @@
 // frameworks
 import EntityState from "@emcjs/core/data/state/entity/EntityState.js";
-import ObservableStorageObserver from "@emcjs/core/util/observer/data/storage/ObservableStorageObserver.js";
+import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
 import {mix} from "@emcjs/core/mixin/Mixin.js";
 import {parseSafeRange} from "../../util/helper/ItemHelper.js";
 import Savestate from "../../savestate/Savestate.js";
@@ -84,13 +84,13 @@ export default class DefaultItemState extends BaseClass {
         }
 
         /* VALUES */
-        const startItemsObserver = new ObservableStorageObserver(STORAGES.startItems, ref);
+        const startItemsObserver = new BufferedStorageObserver(STORAGES.startItems, ref);
         this.#start = parseSafeRange(startItemsObserver.value, 0);
         startItemsObserver.onChange((event) => {
             this.#setStart(event.value ?? 0);
         });
 
-        const itemsObserver = new ObservableStorageObserver(STORAGES.items, ref);
+        const itemsObserver = new BufferedStorageObserver(STORAGES.items, ref);
         this.#value = this.#restrictValue(itemsObserver.value);
         itemsObserver.onChange((event) => {
             this.value = event.value ?? 0;

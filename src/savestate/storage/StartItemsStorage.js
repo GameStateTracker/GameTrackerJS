@@ -1,6 +1,4 @@
-// frameworks
-import ObservableStorage from "@emcjs/core/data/storage/observable/ObservableStorage.js";
-
+import BufferedStorage from "@emcjs/core/data/storage/buffered/BufferedStorage.js";
 import {parseSafeRange} from "../../util/helper/ItemHelper.js";
 import ItemsResource from "../../data/resource/ItemsResource.js";
 
@@ -12,7 +10,7 @@ for (const [key, value] of Object.entries(ItemsResource.get())) {
 
 let INSTANCE = null;
 
-class StartItemsStorage extends ObservableStorage {
+class StartItemsStorage extends BufferedStorage {
 
     constructor() {
         if (INSTANCE != null) {

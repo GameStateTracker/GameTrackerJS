@@ -1,6 +1,4 @@
-// frameworks
-import ObservableStorage from "@emcjs/core/data/storage/observable/ObservableStorage.js";
-
+import BufferedStorage from "@emcjs/core/data/storage/buffered/BufferedStorage.js";
 import FilterResource from "../../data/resource/FilterResource.js";
 
 const DEFAULTS = new Map();
@@ -15,7 +13,7 @@ for (const [key, value] of Object.entries(FilterResource.get())) {
 
 let INSTANCE = null;
 
-class FilterStorage extends ObservableStorage {
+class FilterStorage extends BufferedStorage {
 
     constructor() {
         if (INSTANCE != null) {

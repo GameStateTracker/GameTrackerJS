@@ -1,7 +1,7 @@
 import {mix} from "@emcjs/core/mixin/Mixin.js";
 import EntityState from "@emcjs/core/data/state/entity/EntityState.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import ObservableStorageObserver from "@emcjs/core/util/observer/data/storage/ObservableStorageObserver.js";
+import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
 import Savestate from "../../../savestate/Savestate.js";
 // import OptionsStorage from "../../../savestate/storage/OptionsStorage.js";
@@ -56,12 +56,12 @@ export default class DefaultAreaState extends BaseClass {
         super(ref, props);
 
         /* VALUES */
-        const areaHintsObserver = new ObservableStorageObserver(STORAGES.areaHints, ref);
+        const areaHintsObserver = new BufferedStorageObserver(STORAGES.areaHints, ref);
         this.#hint = areaHintsObserver.value;
         areaHintsObserver.onChange((event) => {
             this.hint = event.value;
         });
-        this.#areaActiveListsObserver = new ObservableStorageObserver(STORAGES.areaActiveLists, ref);
+        this.#areaActiveListsObserver = new BufferedStorageObserver(STORAGES.areaActiveLists, ref);
         this.#activeList = this.#areaActiveListsObserver.value;
         this.#areaActiveListsObserver.onChange((event) => {
             this.activeList = event.value;

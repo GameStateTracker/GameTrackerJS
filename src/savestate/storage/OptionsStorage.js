@@ -1,4 +1,4 @@
-import ObservableStorage from "@emcjs/core/data/storage/observable/ObservableStorage.js";
+import BufferedStorage from "@emcjs/core/data/storage/buffered/BufferedStorage.js";
 import SavestateOptionsConfigHandler from "../../util/settings/SavestateOptionsConfigHandler.js";
 
 const CUSTOM_DEFAULTS = new Map();
@@ -7,7 +7,7 @@ const defaultValues = SavestateOptionsConfigHandler.defaultValues;
 
 let INSTANCE = null;
 
-class OptionsStorage extends ObservableStorage {
+class OptionsStorage extends BufferedStorage {
 
     constructor() {
         if (INSTANCE != null) {

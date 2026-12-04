@@ -1,4 +1,4 @@
-import ObservableMultiDefaultValueStorage from "@emcjs/core/data/storage/observable/ObservableMultiDefaultValueStorage.js";
+import BufferedMultiDefaultValueStorage from "@emcjs/core/data/storage/buffered/BufferedMultiDefaultValueStorage.js";
 import OptionGroupRegistry from "@emcjs/fe/registry/form/OptionGroupRegistry.js";
 import BusyIndicatorManager from "@emcjs/fe/util/busy/BusyIndicatorManager.js";
 import SettingsOverlay from "@emcjs/fe/ui/settings/SettingsOverlay.js";
@@ -39,7 +39,7 @@ export default class SavestateOptionsOverlay extends SettingsOverlay {
         this.#optionsPresetInputEl = this.shadowRoot.getElementById("options-preset-input");
         this.#optionsPresetButtonEl = this.shadowRoot.getElementById("options-preset-button");
         /* --- */
-        this.#itemStorage = new ObservableMultiDefaultValueStorage();
+        this.#itemStorage = new BufferedMultiDefaultValueStorage();
         for (const key of Object.keys(ItemsResource.get())) {
             this.#itemStorage.setDefault(key, 0);
         }

@@ -5,7 +5,7 @@ import {immute} from "@emcjs/core/data/Immutable.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {getStringOrDefault} from "@emcjs/core/util/helper/GetType.js";
 import {isString} from "@emcjs/core/util/helper/CheckType.js";
-import ObservableStorageObserver from "@emcjs/core/util/observer/data/storage/ObservableStorageObserver.js";
+import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
 import Savestate from "../../../savestate/Savestate.js";
 import StateDataEventManager from "../../../util/StateDataEventManager.js";
 import AccessStateEnum from "../../../enum/AccessStateEnum.js";
@@ -134,7 +134,7 @@ export default class DefaultExitState extends BaseClass {
         });
 
         /* VALUES */
-        const exitBindingsObserver = new ObservableStorageObserver(STORAGES.exitBindings, ref);
+        const exitBindingsObserver = new BufferedStorageObserver(STORAGES.exitBindings, ref);
         this.#value = getStringOrDefault(exitBindingsObserver.value, "");
         exitBindingsObserver.onChange((event) => {
             this.value = event.value;

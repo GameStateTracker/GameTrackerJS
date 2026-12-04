@@ -1,9 +1,9 @@
-import IDBStorage from "@emcjs/core/data/storage/IDBStorage.js";
-import LocalStorage from "@emcjs/core/data/storage/global/LocalStorage.js";
 import BusyIndicatorManager from "@emcjs/fe/util/busy/BusyIndicatorManager.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
+import IDBStorage from "@emcjs/fe/data/storage/IDBStorage.js";
+import LocalStorage from "@emcjs/fe/data/storage/global/LocalStorage.js";
 import Savestate from "./Savestate.js";
 import SavestateConverter from "./SavestateConverter.js";
 
