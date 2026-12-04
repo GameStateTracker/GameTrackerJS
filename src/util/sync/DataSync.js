@@ -1,44 +1,50 @@
-import Path from "@emcjs/core/util/file/Path.js";
-import SharedWorkerRegistry from "@emcjs/core/registry/worker/SharedWorkerRegistry.js";
+const BRROADCAST_MESSAGE_NAME = "GameTrackerJS::DataSync::message";
 
-const MODULE_PATH = new Path(import.meta.url);
+const BRROADCAST_SAVESTATE_NAME = "GameTrackerJS::DataSync::savestate";
 
-function getWorker() {
-    if (SharedWorkerRegistry.isSupported()) {
-        // if (SharedWorkerRegistry.supportsType("module")) {
-        //     const workerPath = MODULE_PATH.getAbsolute("./worker/DataSync.w.js");
-        //     return SharedWorkerRegistry.register("DataSync", workerPath, "module");
-        // }
-        const workerPath = MODULE_PATH.getAbsolute("./worker/DataSync.w.leg.js");
-        return SharedWorkerRegistry.register("DataSync", workerPath);
-    }
-}
+const BRROADCAST_LOGIC_NAME = "GameTrackerJS::DataSync::logic";
 
 class DataSync extends EventTarget {
 
-    #worker = getWorker();
+    #syncMessageChannel = new BroadcastChannel(BRROADCAST_MESSAGE_NAME);
+
+    #syncSavestateChannel = new BroadcastChannel(BRROADCAST_SAVESTATE_NAME);
+
+    #syncLogicChannel = new BroadcastChannel(BRROADCAST_LOGIC_NAME);
 
     constructor() {
         super();
         /* --- */
-        if (this.#worker != null) {
-            this.#worker.addEventListener("message", (event) => {
-                console.log("DataSync", event);
-                const ev = new Event("message");
-                ev.data = event.data;
-                this.dispatchEvent(ev);
-            });
-        }
-    }
-
-    isActive() {
-        return this.#worker != null;
+        this.#syncMessageChannel.addEventListener("message", (event) => {
+            console.log("DataSync::message", event);
+            const ev = new Event("message");
+            ev.data = event.data;
+            this.dispatchEvent(ev);
+        });
+        this.#syncSavestateChannel.addEventListener("message", (event) => {
+            console.log("DataSync::savestate", event);
+            const ev = new Event("savestate");
+            ev.data = event.data;
+            this.dispatchEvent(ev);
+        });
+        this.#syncLogicChannel.addEventListener("message", (event) => {
+            console.log("DataSync::logic", event);
+            const ev = new Event("logic");
+            ev.data = event.data;
+            this.dispatchEvent(ev);
+        });
     }
 
     postMessage(msg = {}) {
-        if (this.#worker != null) {
-            this.#worker.postMessage(msg);
-        }
+        this.#syncMessageChannel.postMessage(msg);
+    }
+
+    postSavestate(msg = {}) {
+        this.#syncSavestateChannel.postMessage(msg);
+    }
+
+    postLogic(msg = {}) {
+        this.#syncLogicChannel.postMessage(msg);
     }
 
 }
