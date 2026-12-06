@@ -7,7 +7,7 @@
     cursor: pointer;
     padding: 3px;
     user-select: none;
-    --default-badge-image: url("../../../../_images/entry-type-entrance.png");
+    --default-badge-image: var(--gt-icon--entry-type-entrance, url("../../../../../_images/entry-type-entrance.png"));
 }
 
 :host([hidden]:not([hidden="false"])) {

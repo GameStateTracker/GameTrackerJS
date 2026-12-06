@@ -17,7 +17,7 @@ const TPL = new HTMLTemplate(`
 
 const STYLE = new CSSTemplate(`
 :host {
-    --default-badge-image: url("../../../../../_images/entry-type-location.png");
+    --default-badge-image: var(--gt-icon--entry-type-location, url("../../../../../_images/entry-type-location.png"));
 }
 #item {
     width: 32px;

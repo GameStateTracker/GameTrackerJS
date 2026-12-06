@@ -26,7 +26,7 @@ const STYLE = new CSSTemplate(`
     --size: 48px;
     --rotation: 0deg;
     --border-radius: 50% 50% 5% 5%;
-    --default-badge-image: url("../../../../../_images/entry-type-entrance.png");
+    --default-badge-image: var(--gt-icon--entry-type-entrance, url("../../../../../_images/entry-type-entrance.png"));
 }
 #marker[data-canenter="true"]::before {
     position: absolute;
@@ -68,7 +68,7 @@ const STYLE = new CSSTemplate(`
     margin-right: 5px;
     width: 25px;
     height: 25px;
-    background-image: url("../../../../../_images/entrance-reachable.png");
+    background-image: var(--gt-icon--entry-type-entrance, url("../../../../../_images/entry-type-entrance.png"));
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;

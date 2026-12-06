@@ -19,7 +19,7 @@ const STYLE = new GlobalStyle(`
     --size: 48px;
     --rotation: 0deg;
     --border-radius: 25%;
-    --default-badge-image: url("../../../../../_images/entry-type-area.png");
+    --default-badge-image: var(--gt-icon--entry-type-area, url("../../../../../_images/entry-type-area.png"));
 }
 #marker[data-entrances="true"]::after {
     position: absolute;
@@ -47,7 +47,7 @@ const STYLE = new GlobalStyle(`
     margin-right: 5px;
     width: 25px;
     height: 25px;
-    background-image: url("../../../../../_images/entrance-reachable.png");
+    background-image: var(--gt-icon--entry-type-entrance, url("../../../../../_images/entry-type-entrance.png"));
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;

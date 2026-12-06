@@ -17,7 +17,7 @@ const STYLE = new CSSTemplate(`
     --size: 32px;
     --rotation: 0deg;
     --border-radius: 50%;
-    --default-badge-image: url("../../../../../_images/entry-type-location.png");
+    --default-badge-image: var(--gt-icon--entry-type-location, url("../../../../../_images/entry-type-location.png"));
 }
 #item {
     width: 32px;

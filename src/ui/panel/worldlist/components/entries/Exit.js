@@ -27,7 +27,7 @@ const TPL = new HTMLTemplate(`
 
 const STYLE = new CSSTemplate(`
 :host {
-    --default-badge-image: url("../../../../../_images/entry-type-entrance.png");
+    --default-badge-image: var(--gt-icon--entry-type-entrance, url("../../../../../_images/entry-type-entrance.png"));
 }
 #hint {
     margin-left: 5px;
@@ -45,7 +45,7 @@ const STYLE = new CSSTemplate(`
     margin-right: 5px;
     width: 25px;
     height: 25px;
-    background-image: url("../../../../../_images/entrance-reachable.png");
+    background-image: var(--gt-icon--entry-type-entrance, url("../../../../../_images/entry-type-entrance.png"));
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
