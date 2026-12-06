@@ -2,20 +2,11 @@ import CustomElement from "@emcjs/fe/ui/element/CustomElement.js";
 import {mix} from "@emcjs/core/mixin/Mixin.js";
 import ItemStates from "../../../../statemanager/item/ItemStateManager.js";
 import StateDataEventManagerMixin from "../../../mixin/StateDataEventManagerMixin.js";
+import {resolveItemIcon} from "../../../../util/helper/ItemHelper.js";
 import TPL from "./Item.js.html" assert {type: "html"};
 import STYLE from "./Item.js.css" assert {type: "css"};
 
 const BaseClass = mix(CustomElement).with(StateDataEventManagerMixin);
-
-function resolveIcon(icon) {
-    if (icon == null) {
-        return "/images/items/unknown.png";
-    }
-    if (typeof icon == "object") {
-        return icon[0] ?? "/images/items/unknown.png";
-    }
-    return icon;
-}
 
 export default class Item extends BaseClass {
 
@@ -49,8 +40,12 @@ export default class Item extends BaseClass {
         this.halign = state.props.halign ?? "center";
         this.valign = state.props.valign ?? "center";
         // image
-        const icon = resolveIcon(state.props.icon);
-        this.style.backgroundImage = `url("${icon}")`;
+        const icon = resolveItemIcon(state.props.icon);
+        if (icon) {
+            this.style.backgroundImage = `url("${icon}")`;
+        } else {
+            this.style.backgroundImage = "";
+        }
     }
 
     get ref() {

@@ -1,3 +1,7 @@
+:host {
+    --default-badge-image: url("../../../../../_images/entry-type-location.png");
+}
+
 #item {
     width: 32px;
     height: 32px;

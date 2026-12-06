@@ -37,7 +37,7 @@
     width: 100%;
     height: 100%;
     background-color: #000000;
-    background-image: var(--world-map-settings-icon, url("../../../../../_images/world-map-settings.png"));
+    background-image: var(--gt-icon--world-map-settings, url("../../../../../_images/world-map-settings.png"));
     background-size: 90%;
     background-repeat: no-repeat;
     background-position: center;

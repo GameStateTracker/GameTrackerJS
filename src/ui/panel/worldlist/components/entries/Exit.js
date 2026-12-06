@@ -16,20 +16,19 @@ import ExitContextMenu from "../../../../ctxmenu/ExitContextMenu.js";
 import ExitBindingContextMenu from "../../../../ctxmenu/ExitBindingContextMenu.js";
 
 const TPL = new HTMLTemplate(`
-<div id="canenter">
-    <img src="/images/icons/entrance.png" />
-</div>
+<div id="canenter"></div>
 <div id="area" class="textarea">
     <emc-i18n-label id="value"></emc-i18n-label>
-    <div id="entrances">
-        <img src="/images/icons/entrance.png" />
-    </div>
+    <div id="entrances"></div>
     <div id="hint"></div>
     <div id="tags"></div>
 </div>
 `);
 
 const STYLE = new CSSTemplate(`
+:host {
+    --default-badge-image: url("../../../../../_images/entry-type-entrance.png");
+}
 #hint {
     margin-left: 5px;
 }
@@ -44,15 +43,17 @@ const STYLE = new CSSTemplate(`
 #entrances {
     display: none;
     margin-right: 5px;
+    width: 25px;
+    height: 25px;
+    background-image: url("../../../../../_images/entrance-reachable.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-origin: content-box;
 }
 #canenter.active,
 #entrances.active {
     display: block;
-}
-#canenter img,
-#entrances img {
-    width: 25px;
-    height: 25px;
 }
 #tags {
     display: inline-flex;
@@ -74,7 +75,7 @@ const STYLE = new CSSTemplate(`
     height: 24px;
     margin: 1px;
 }
-`);
+`, import.meta.url);
 
 function applyElements(target) {
     const textEl = target.getElementById("text");
@@ -222,7 +223,7 @@ export default class WorldListExit extends BaseClass {
     }
 
     applyDefaultValues() {
-        super.applyDefaultValues("/images/icons/entrance.png");
+        super.applyDefaultValues();
         /* can enter */
         const canenterEl = this.shadowRoot.getElementById("canenter");
         if (canenterEl != null) {
@@ -233,7 +234,7 @@ export default class WorldListExit extends BaseClass {
     }
 
     applyStateValues(state) {
-        super.applyStateValues(state, "/images/icons/entrance.png");
+        super.applyStateValues(state);
         /* can enter */
         const canenterEl = this.shadowRoot.getElementById("canenter");
         if (canenterEl != null) {

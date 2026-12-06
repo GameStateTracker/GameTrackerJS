@@ -10,9 +10,7 @@ import AreaContextMenu from "../../../../ctxmenu/AreaContextMenu.js";
 import "../../../../../state/world/area/OverworldState.js";
 
 const TPL = new HTMLTemplate(`
-<div id="entrances">
-    <img src="/images/icons/entrance.png" />
-</div>
+<div id="entrances"></div>
 <div id="hint"></div>
 `);
 
@@ -21,6 +19,7 @@ const STYLE = new GlobalStyle(`
     --size: 48px;
     --rotation: 0deg;
     --border-radius: 25%;
+    --default-badge-image: url("../../../../../_images/entry-type-area.png");
 }
 #marker[data-entrances="true"]::after {
     position: absolute;
@@ -46,15 +45,18 @@ const STYLE = new GlobalStyle(`
 #entrances {
     display: none;
     margin-right: 5px;
+    width: 25px;
+    height: 25px;
+    background-image: url("../../../../../_images/entrance-reachable.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-origin: content-box;
 }
 #entrances.active {
     display: block;
 }
-#entrances img {
-    width: 25px;
-    height: 25px;
-}
-`);
+`, import.meta.url);
 
 function applyElements(target) {
     const textEl = target.getElementById("text");
@@ -131,13 +133,13 @@ export default class WorldMapArea extends WorldMapMarkedEntry {
     }
 
     applyDefaultValues() {
-        super.applyDefaultValues("/images/icons/area.png");
+        super.applyDefaultValues();
         /* hint */
         this.applyHint();
     }
 
     applyStateValues(state) {
-        super.applyStateValues(state, "/images/icons/area.png");
+        super.applyStateValues(state);
         /* hint */
         this.applyHint(state.hint);
     }

@@ -1,7 +1,6 @@
 import CustomElement from "@emcjs/fe/ui/element/CustomElement.js";
 import EventMultiTargetManager from "@emcjs/core/util/event/EventMultiTargetManager.js";
 import EventTargetListenerElementMixin from "@emcjs/fe/ui/mixin/EventTargetListenerElementMixin.js";
-import "@emcjs/fe/ui/icon/Icon.js";
 import FilterResource from "../data/resource/FilterResource.js";
 import SettingsObserver from "../util/observer/SettingsObserver.js";
 import BadgeFilterIconHandler from "../util/handler/BadgeFilterIconHandler.js";
@@ -23,6 +22,8 @@ export default class Badge extends EventTargetListenerElementMixin(CustomElement
 
     #accessEl;
 
+    #typeEl;
+
     #filtersEl;
 
     #filterIconEls = new Map();
@@ -34,8 +35,11 @@ export default class Badge extends EventTargetListenerElementMixin(CustomElement
         this.shadowRoot.append(TPL.generate());
         STYLE.apply(this.shadowRoot);
         /* --- */
-        const filter = FilterResource.get();
+        this.#accessEl = this.shadowRoot.getElementById("access");
+        this.#typeEl = this.shadowRoot.getElementById("type");
         this.#filtersEl = this.shadowRoot.getElementById("filters");
+        /* --- */
+        const filter = FilterResource.get();
         for (const name in filter) {
             const value = filter[name];
             if (value.badge) {
@@ -75,7 +79,7 @@ export default class Badge extends EventTargetListenerElementMixin(CustomElement
     }
 
     set typeIcon(val) {
-        this.setAttribute("type-icon", val);
+        this.setStringAttribute("type-icon", val);
     }
 
     get access() {
@@ -94,9 +98,10 @@ export default class Badge extends EventTargetListenerElementMixin(CustomElement
         if (oldValue != newValue) {
             switch (name) {
                 case "type-icon": {
-                    const typeEl = this.shadowRoot.getElementById("type");
-                    if (typeEl != null) {
-                        typeEl.src = newValue;
+                    if (newValue) {
+                        this.#typeEl.style.backgroundImage = `url("${newValue}")`;
+                    } else {
+                        this.#typeEl.style.backgroundImage = "";
                     }
                 } break;
                 case "access": {

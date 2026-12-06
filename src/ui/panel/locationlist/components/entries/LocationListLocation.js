@@ -3,16 +3,9 @@ import LocationListEntry from "../abstract/LocationListEntry.js";
 import UIRegistry from "../../../../../registry/UIRegistry.js";
 import LocationContextMenu from "../../../../ctxmenu/LocationContextMenu.js";
 import ItemPickerContextMenu from "../../../../ctxmenu/ItemPickerContextMenu.js";
+import {resolveItemIcon} from "../../../../../util/helper/ItemHelper.js";
 import TPL from "./LocationListLocation.js.html" assert {type: "html"};
 import STYLE from "./LocationListLocation.js.css" assert {type: "css"};
-
-function resolveIcon(icon) {
-    if (Array.isArray(icon)) {
-        return icon[0];
-    } else {
-        return icon;
-    }
-}
 
 function applyElements(target) {
     const textEl = target.getElementById("text");
@@ -76,12 +69,12 @@ export default class LocationListLocation extends LocationListEntry {
     }
 
     applyDefaultValues() {
-        super.applyDefaultValues("/images/icons/location.png");
+        super.applyDefaultValues();
         this.applyItem();
     }
 
     applyStateValues(state) {
-        super.applyStateValues(state, "/images/icons/location.png");
+        super.applyStateValues(state);
         this.applyItem(state.itemData);
     }
 
@@ -89,7 +82,7 @@ export default class LocationListLocation extends LocationListEntry {
         const itemEl = this.shadowRoot.getElementById("item");
         if (itemEl != null) {
             if (itemData != null) {
-                itemEl.src = resolveIcon(itemData?.icon) ?? "/images/items/unknown.png";
+                itemEl.src = resolveItemIcon(itemData?.icon);
                 itemEl.text = itemData?.label ?? "";
                 itemEl.valign = itemData?.valign ?? "center";
                 itemEl.halign = itemData?.halign ?? "center";

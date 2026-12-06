@@ -1,5 +1,6 @@
 import UIRegistry from "../../../../../registry/UIRegistry.js";
 import ItemElement from "../abstract/ItemElement.js";
+import {resolveItemIcon} from "../../../../../util/helper/ItemHelper.js";
 import TPL from "./Item.js.html" assert {type: "html"};
 import STYLE from "./Item.js.css" assert {type: "css"};
 
@@ -48,10 +49,7 @@ export default class Item extends ItemElement {
         const iconEl = this.shadowRoot.getElementById("icon");
         const valueEl = this.shadowRoot.getElementById("value");
         // icon
-        if (typeof data.icon === "string") {
-            const icon = this.#resolveIcon(data.icon, this.value);
-            iconEl.style.backgroundImage = `url("${icon}")`;
-        }
+        this.#applyIcon(data.icon, this.value);
         // always active
         iconEl.classList.toggle("alwaysActive", !!data.alwaysActive);
         // always counting
@@ -82,22 +80,16 @@ export default class Item extends ItemElement {
             }
         }
         // image
-        const icon = this.#resolveIcon(data.icon, value);
+        this.#applyIcon(data.icon, value);
+    }
+
+    #applyIcon(iconData, value) {
+        const icon = resolveItemIcon(iconData, value);
         if (icon != null) {
             this.#iconEl.style.backgroundImage = `url('${icon}')`;
         } else {
             this.#iconEl.style.backgroundImage = "";
         }
-    }
-
-    #resolveIcon(icon, value = 0) {
-        if (icon == null) {
-            return null;
-        }
-        if (typeof icon == "object") {
-            return icon[value] ?? icon[0];
-        }
-        return icon;
     }
 
 }

@@ -86,19 +86,19 @@ export default class LocationListEntry extends BaseClass {
         // nothing
     }
 
-    applyDefaultValues(defaultIcon) {
+    applyDefaultValues() {
         /* access */
         this.applyAccess();
         /* visible */
         this.hidden = true;
         /* badge */
-        this.#badgeEl.typeIcon = defaultIcon;
+        this.#badgeEl.typeIcon = null;
         this.#badgeEl.setFilterData();
         /* text */
         this.#textEl.classList.remove("striked");
     }
 
-    applyStateValues(state, defaultIcon) {
+    applyStateValues(state) {
         /* access */
         const access = this.getStateAccess(state);
         const accessValue = access.value;
@@ -106,7 +106,7 @@ export default class LocationListEntry extends BaseClass {
         /* visible */
         this.hidden = !state.isVisible();
         /* badge */
-        this.#badgeEl.typeIcon = state.props.icon ?? defaultIcon;
+        this.#badgeEl.typeIcon = state.props.icon;
         this.#badgeEl.setFilterData(state.props.filter);
         /* text */
         this.#textEl.classList.toggle("striked", state.excluded ?? false);

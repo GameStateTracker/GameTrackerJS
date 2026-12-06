@@ -1,5 +1,6 @@
 import UIRegistry from "../../../../../registry/UIRegistry.js";
 import ItemElement from "../abstract/ItemElement.js";
+import {resolveItemIcon} from "../../../../../util/helper/ItemHelper.js";
 import "./Item.js";
 import TPL from "./ProgressiveItem.js.html" assert {type: "html"};
 import STYLE from "./ProgressiveItem.js.css" assert {type: "css"};
@@ -58,7 +59,7 @@ export default class ProgressiveItem extends ItemElement {
         const state = this.getState();
         if (state != null) {
             for (let value = state.min; value <= state.max; ++value) {
-                const icon = this.#resolveIcon(state.props.icon, value);
+                const icon = resolveItemIcon(state.props.icon, value);
                 const opt = this.#createOption(value, icon, state.props, state.max);
                 if (value == this.value) {
                     opt.classList.add("active");
@@ -107,16 +108,6 @@ export default class ProgressiveItem extends ItemElement {
             }
         }
         return optionEl;
-    }
-
-    #resolveIcon(icon, value = 0) {
-        if (icon == null) {
-            return null;
-        }
-        if (typeof icon == "object") {
-            return icon[value] ?? icon[0];
-        }
-        return icon;
     }
 
 }

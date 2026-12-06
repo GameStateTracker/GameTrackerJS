@@ -4,6 +4,7 @@
     height: 40px;
     cursor: pointer;
     background-size: 80%;
+    background-image: url("../../../../_images/unknown.png");
     background-repeat: no-repeat;
     background-position: center;
     background-origin: border-box;

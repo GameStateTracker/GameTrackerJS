@@ -1,5 +1,5 @@
 import CustomElement from "@emcjs/fe/ui/element/CustomElement.js";
-import "@emcjs/fe/ui/form/element/components/IconOption.js";
+import "@emcjs/fe/ui/form/element/components/OptionWrapper.js";
 import AreaStateManager from "../../statemanager/world/area/AreaStateManager.js";
 import StateDataEventManagerMixin from "../mixin/StateDataEventManagerMixin.js";
 import TPL from "./HintButton.js.html" assert {type: "html"};

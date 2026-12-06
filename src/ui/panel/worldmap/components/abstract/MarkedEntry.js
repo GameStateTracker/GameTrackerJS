@@ -53,22 +53,22 @@ export default class WorldMapMarkedEntry extends WorldMapStateEntry {
         STYLE.apply(this.shadowRoot);
     }
 
-    applyDefaultValues(defaultIcon) {
+    applyDefaultValues() {
         super.applyDefaultValues();
         /* badge */
         const badgeEl = this.shadowRoot.getElementById("badge");
         if (badgeEl instanceof Badge) {
-            badgeEl.typeIcon = defaultIcon;
+            badgeEl.typeIcon = null;
             badgeEl.setFilterData();
         }
     }
 
-    applyStateValues(state, defaultIcon) {
+    applyStateValues(state) {
         super.applyStateValues(state);
         /* badge */
         const badgeEl = this.shadowRoot.getElementById("badge");
         if (badgeEl instanceof Badge) {
-            badgeEl.typeIcon = state.props.icon ?? defaultIcon;
+            badgeEl.typeIcon = state.props.icon;
             badgeEl.setFilterData(state.props.filter);
         }
     }

@@ -1,1 +1,9 @@
 @import "./icons/GameTrackerJS-Icons-font.css";
+
+:root {
+    --gt-icon--filter: initial;
+    --gt-icon--world-map-settings: initial;
+    --gt-icon--area-hint-unknown: initial;
+    --gt-icon--area-hint-woth: initial;
+    --gt-icon--area-hint-barren: initial;
+}

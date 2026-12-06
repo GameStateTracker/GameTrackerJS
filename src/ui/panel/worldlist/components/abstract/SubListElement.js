@@ -23,22 +23,22 @@ export default class WorldListSubListElement extends WorldListSubList {
         applyElements(this.shadowRoot);
     }
 
-    applyDefaultValues(defaultIcon) {
+    applyDefaultValues() {
         super.applyDefaultValues();
         /* badge */
         const badgeEl = this.shadowRoot.getElementById("badge");
         if (badgeEl != null) {
-            badgeEl.typeIcon = defaultIcon;
+            badgeEl.typeIcon = null;
             badgeEl.setFilterData();
         }
     }
 
-    applyStateValues(state, defaultIcon) {
+    applyStateValues(state) {
         super.applyStateValues(state);
         /* badge */
         const badgeEl = this.shadowRoot.getElementById("badge");
         if (badgeEl != null) {
-            badgeEl.typeIcon = state.props.icon ?? defaultIcon;
+            badgeEl.typeIcon = state.props.icon;
             badgeEl.setFilterData(state.props.filter);
         }
     }

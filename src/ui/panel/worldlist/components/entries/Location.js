@@ -9,27 +9,23 @@ import WorldListElement from "../abstract/Element.js";
 import AccessTextMarkerMixin from "../mixin/AccessTextMarkerMixin.js";
 import LocationContextMenu from "../../../../ctxmenu/LocationContextMenu.js";
 import ItemPickerContextMenu from "../../../../ctxmenu/ItemPickerContextMenu.js";
+import {resolveItemIcon} from "../../../../../util/helper/ItemHelper.js";
 
 const TPL = new HTMLTemplate(`
 <emc-labeledicon id="item" halign="end" valign="end"></emc-labeledicon>
 `);
 
 const STYLE = new CSSTemplate(`
+:host {
+    --default-badge-image: url("../../../../../_images/entry-type-location.png");
+}
 #item {
     width: 32px;
     height: 32px;
     margin-left: 5px;
     font-size: 0.7em;
 }
-`);
-
-function resolveIcon(icon) {
-    if (Array.isArray(icon)) {
-        return icon[0];
-    } else {
-        return icon;
-    }
-}
+`, import.meta.url);
 
 function applyElements(target) {
     const textEl = target.getElementById("text");
@@ -95,12 +91,12 @@ export default class WorldListLocation extends BaseClass {
     }
 
     applyDefaultValues() {
-        super.applyDefaultValues("/images/icons/location.png");
+        super.applyDefaultValues();
         this.applyItem();
     }
 
     applyStateValues(state) {
-        super.applyStateValues(state, "/images/icons/location.png");
+        super.applyStateValues(state);
         this.applyItem(state.itemData);
     }
 
@@ -108,7 +104,7 @@ export default class WorldListLocation extends BaseClass {
         const itemEl = this.shadowRoot.getElementById("item");
         if (itemEl != null) {
             if (itemData != null) {
-                itemEl.src = resolveIcon(itemData?.icon) ?? "/images/items/unknown.png";
+                itemEl.src = resolveItemIcon(itemData?.icon);
                 itemEl.text = itemData?.label ?? "";
             } else {
                 itemEl.src = "";
