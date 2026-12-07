@@ -343,8 +343,9 @@ class WorldEditor extends CustomElement {
         const filterConfig = {};
         for (const name in data) {
             const entry = data[name];
-            const values = entry.values;
-            filterConfig[name] = values;
+            if (entry["_editor"]) {
+                filterConfig[name] = entry.values;
+            }
         }
         scope.filterConfig = filterConfig;
         if (this.#activeDetailEditor != null) {

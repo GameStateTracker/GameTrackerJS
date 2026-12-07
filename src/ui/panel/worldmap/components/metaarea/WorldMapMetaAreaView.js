@@ -2,6 +2,7 @@ import CustomElement from "@emcjs/fe/ui/element/CustomElement.js";
 import {mix} from "@emcjs/core/mixin/Mixin.js";
 import ElementManager from "@emcjs/fe/util/element/ElementManager.js";
 import "@emcjs/fe/ui/i18n/I18nLabel.js";
+import "@emcjs/fe/ui/icon/FontIcon.js";
 import SettingsObserver from "../../../../../util/observer/SettingsObserver.js";
 import WorldStateManagerRegistry from "../../../../../statemanager/WorldStateManagerRegistry.js";
 import WorldListState from "../../../../../state/world/WorldListState.js";

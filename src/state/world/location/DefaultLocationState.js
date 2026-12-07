@@ -12,6 +12,7 @@ import StateVisibilityMixin from "../../mixins/StateVisibilityMixin.js";
 import StateFilterMixin from "../../mixins/StateFilterMixin.js";
 import {getDefaultAccess} from "../../../util/helper/ListAccessHelper.js";
 import ExcludedLocationMixin from "../mixin/ExcludedLocationMixin.js";
+import StateAccessFilterMixin from "../../mixins/StateAccessFilterMixin.js";
 
 const STORAGES = {
     locations: Savestate.getStorage("locations"),
@@ -43,7 +44,8 @@ function getLogicAccess(checked, reachable) {
 const BaseClass = mix(EntityState).with(
     StateVisibilityMixin,
     StateFilterMixin,
-    ExcludedLocationMixin
+    ExcludedLocationMixin,
+    StateAccessFilterMixin
 );
 
 /* TODO add $IN_ROOT
@@ -114,6 +116,9 @@ export default class DefaultLocationState extends BaseClass {
         this.addEventListener("excluded_visibility", () => {
             this.checkVisibility();
         });
+        this.addEventListener("access_filter_change", () => {
+            this.checkVisibility();
+        });
         this.checkVisibility();
 
         setTimeout(() => {
@@ -130,7 +135,7 @@ export default class DefaultLocationState extends BaseClass {
     }
 
     checkVisibility = debounce(() => {
-        const value = this.visible && !this.filtered && this.excludedVisibility;
+        const value = this.visible && !this.filtered && this.excludedVisibility && !this.isExcludedByAccessFilter(this.#access);
         if (this.#visible != value) {
             this.#visible = value;
             // external
