@@ -1,5 +1,5 @@
 <div class="wrapper">
-    <div class="map-wrapper">
+    <div id="map-wrapper">
         <slot id="map" class="none">
         </slot>
         <div id="no-map">
@@ -7,6 +7,15 @@
         </div>
     </div>
 </div>
+<emc-form-group class="zoom-form-group">
+    <emc-button variant="label">
+        <emc-font-icon icon="zoom-out"></emc-font-icon>
+    </emc-button>
+    <emc-input-slider id="map-zoom" name="zoom" min="1" max="10" gradations="1"></emc-input-slider>
+    <emc-button variant="label">
+        <emc-font-icon icon="zoom-in"></emc-font-icon>
+    </emc-button>
+</emc-form-group>
 <div class="position-input-wrapper">
     <label class="position-label">
         X

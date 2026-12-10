@@ -24,24 +24,34 @@
     border-color: var(--input-border-color, #222222);
 }
 
-.map-wrapper {
+#map-wrapper {
     position: relative;
     min-width: 100%;
-    width: max-content;
+    min-height: 100%;
+    width: calc(var(--map-zoom, 1) * var(--map-width, 0) * 1px + 100px);
+    height: calc(var(--map-zoom, 1) * var(--map-height, 0) * 1px + 100px);
     padding: 50px;
 }
 
 #map {
     position: relative;
     display: block;
-    width: 0px;
-    height: 0px;
+    width: calc(var(--map-width, 0) * 1px);
+    height: calc(var(--map-height, 0) * 1px);
     flex-shrink: 0;
     background-color: black;
     background-repeat: no-repeat;
     background-size: 100%;
     background-position: center;
     background-origin: content-box;
+    transform: scale(var(--map-zoom, 1));
+    transform-origin: top left;
+}
+
+.zoom-form-group {
+    position: absolute;
+    bottom: 60px;
+    right: 20px;
 }
 
 #no-map {

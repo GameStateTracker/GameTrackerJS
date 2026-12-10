@@ -77,6 +77,10 @@ class Logic extends EventTarget {
         LOGIC_PROCESSOR.setCollectible(target, value);
     }
 
+    injectFunction(name, callback) {
+        LOGIC_PROCESSOR.injectFunction(name, callback);
+    }
+
     deleteCollectible(target) {
         LOGIC_PROCESSOR.deleteCollectible(target);
     }

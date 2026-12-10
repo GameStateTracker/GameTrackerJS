@@ -1,6 +1,10 @@
 import CustomElement from "@emcjs/fe/ui/element/CustomElement.js";
 import BusyIndicatorManager from "@emcjs/fe/util/busy/BusyIndicatorManager.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
+import "@emcjs/fe/ui/icon/FontIcon.js";
+import "@emcjs/fe/ui/form/FormGroup.js";
+import "@emcjs/fe/ui/form/button/Button.js";
+import "@emcjs/fe/ui/form/element/input/slider/SliderInput.js";
 import "@emcjs/fe/ui/form/element/input/range/RangeInput.js";
 import "../../marker/AreaMarker.js";
 import "../../marker/ConnectionMarker.js";
@@ -21,7 +25,11 @@ export default class MapPosInput extends CustomElement {
 
     #scaleValue;
 
+    #mapWrapperEl;
+
     #mapEl;
+
+    #mapZoomEl;
 
     #posXInputEl;
 
@@ -48,7 +56,9 @@ export default class MapPosInput extends CustomElement {
         this.shadowRoot.append(TPL.generate());
         STYLE.apply(this.shadowRoot);
         /* --- */
+        this.#mapWrapperEl = this.shadowRoot.getElementById("map-wrapper");
         this.#mapEl = this.shadowRoot.getElementById("map");
+        this.#mapZoomEl = this.shadowRoot.getElementById("map-zoom");
         this.#posXInputEl = this.shadowRoot.getElementById("pos-x");
         this.#posYInputEl = this.shadowRoot.getElementById("pos-y");
         this.#posScaleInputEl = this.shadowRoot.getElementById("pos-scale");
@@ -61,6 +71,10 @@ export default class MapPosInput extends CustomElement {
             this.#xValue = offsetX;
             this.#yValue = offsetY;
             this.#handleCurrentMarker();
+        });
+        this.#mapZoomEl.addEventListener("input", () => {
+            const zoomValue = this.#mapZoomEl.value;
+            this.#mapWrapperEl.style.setProperty("--map-zoom", zoomValue);
         });
         this.#posXInputEl.addEventListener("input", () => {
             const value = this.#posXInputEl.value;
@@ -188,19 +202,25 @@ export default class MapPosInput extends CustomElement {
             } = mapData;
             this.#mapEl.style.backgroundColor = backgroundColor;
             this.#mapEl.style.backgroundImage = `url("${backgroundImage}")`;
-            this.#mapEl.style.width = `${width}px`;
-            this.#mapEl.style.height = `${height}px`;
             this.#posXInputEl.max = width;
             this.#posYInputEl.max = height;
             this.#mapEl.classList.remove("none");
+            // ---
+            this.#mapWrapperEl.style.setProperty("--map-width", width);
+            this.#mapWrapperEl.style.setProperty("--map-height", height);
+            this.#mapWrapperEl.style.setProperty("--map-zoom", 1);
+            this.#mapZoomEl.value = 1;
         } else {
             this.#mapEl.style.backgroundColor = "";
             this.#mapEl.style.backgroundImage = "";
-            this.#mapEl.style.width = "0px";
-            this.#mapEl.style.height = "0px";
             this.#posXInputEl.max = 0;
             this.#posYInputEl.max = 0;
             this.#mapEl.classList.add("none");
+            // ---
+            this.#mapWrapperEl.style.setProperty("--map-width", 0);
+            this.#mapWrapperEl.style.setProperty("--map-height", 0);
+            this.#mapWrapperEl.style.setProperty("--map-zoom", 1);
+            this.#mapZoomEl.value = 1;
         }
         await BusyIndicatorManager.unbusy();
     }
@@ -260,6 +280,11 @@ export default class MapPosInput extends CustomElement {
         }
         this.#rerender();
         await BusyIndicatorManager.unbusy();
+    }
+
+    resetZoom() {
+        this.#mapWrapperEl.style.setProperty("--map-zoom", 1);
+        this.#mapZoomEl.value = 1;
     }
 
     #createMarker(type, name, data) {

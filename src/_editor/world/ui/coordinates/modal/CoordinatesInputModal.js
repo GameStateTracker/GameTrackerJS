@@ -32,6 +32,7 @@ export default class CoordinatesInputModal extends ModalDialog {
     }
 
     async show(value) {
+        this.#inputEl.resetZoom();
         this.#inputEl.value = value;
         return await super.show();
     }
