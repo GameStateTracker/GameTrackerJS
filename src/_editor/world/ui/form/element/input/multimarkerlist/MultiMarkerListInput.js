@@ -1,28 +1,34 @@
-import AbstractFormElement from "@emcjs/fe/ui/form/element/AbstractFormElement.js";
-import FormElementRegistry from "@emcjs/fe/registry/form/FormElementRegistry.js";
-import ContextMenuManagerMixin from "@emcjs/fe/ui/mixin/ContextMenuManagerMixin.js";
-import {registerFocusable} from "@emcjs/fe/util/element/ElementFocusManager.js";
-import Toast from "@emcjs/fe/ui/overlay/message/Toast.js";
-import Direction from "@emcjs/fe/enum/Direction.js";
+import SimpleDataProvider from "@emcjs/core/util/dataprovider/SimpleDataProvider.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+import {isNull} from "@emcjs/core/util/helper/CheckType.js";
 import {
     deleteAtIndex, insertAtIndex, sortDictListByArray
 } from "@emcjs/core/util/helper/collection/ArrayMutations.js";
-import BusyIndicatorManager from "@emcjs/fe/util/busy/BusyIndicatorManager.js";
-import SimpleDataProvider from "@emcjs/core/util/dataprovider/SimpleDataProvider.js";
-import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
+import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+import Direction from "@emcjs/fe/enum/Direction.js";
+import FormElementRegistry from "@emcjs/fe/registry/form/FormElementRegistry.js";
+import "@emcjs/fe/ui/dataview/datagrid/DataGrid.js";
+import "@emcjs/fe/ui/form/button/Button.js";
+import AbstractFormElement from "@emcjs/fe/ui/form/element/AbstractFormElement.js";
 import LogicElementModal from "@emcjs/fe/ui/form/element/input/logic/components/modal/LogicElementModal.js";
-import ModalDialogAddTypeEntities from "../../../../modal/ModalDialogAddTypeEntities.js";
-import CoordinatesInputModal from "../../../../coordinates/modal/CoordinatesInputModal.js";
-import RelationCellContextMenu from "./ctxmnu/RelationCellContextMenu.js";
-import CopyPasteCellContextMenu from "./ctxmnu/CopyPasteCellContextMenu.js";
 import "@emcjs/fe/ui/form/element/input/search/SearchInput.js";
 import "@emcjs/fe/ui/form/element/select/search/SearchSelect.js";
-import "@emcjs/fe/ui/form/button/Button.js";
-import "@emcjs/fe/ui/dataview/datagrid/DataGrid.js";
-import TPL from "./MultiMarkerListInput.js.html" assert {type: "html"};
+import ContextMenuManagerMixin from "@emcjs/fe/ui/mixin/ContextMenuManagerMixin.js";
+import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
+import BusyIndicatorManager from "@emcjs/fe/util/busy/BusyIndicatorManager.js";
+import {
+    readJSONFromClipboard, writeJSONToClipboard
+} from "@emcjs/fe/util/Clipboard.js";
+import {registerFocusable} from "@emcjs/fe/util/element/ElementFocusManager.js";
+import Toast from "@emcjs/fe/util/toast/Toast.js";
+
+import CoordinatesInputModal from "../../../../coordinates/modal/CoordinatesInputModal.js";
+import ModalDialogAddTypeEntities from "../../../../modal/ModalDialogAddTypeEntities.js";
+import CopyPasteCellContextMenu from "./ctxmnu/CopyPasteCellContextMenu.js";
+import RelationCellContextMenu from "./ctxmnu/RelationCellContextMenu.js";
+
 import STYLE from "./MultiMarkerListInput.js.css" assert {type: "css"};
+import TPL from "./MultiMarkerListInput.js.html" assert {type: "html"};
 
 navigator.permissions.query({name: "clipboard-write"});
 
@@ -219,13 +225,11 @@ export default class MultiMarkerListInput extends ContextMenuManagerMixin(Abstra
             } = event.props[0];
             const source = this.#getElement(rowKey);
             if (source != null) {
-                try {
-                    const cbText = JSON.stringify(source[columnName]);
-                    await navigator.clipboard.writeText(cbText);
-                } catch {
-                    Toast.error("could not write to clipboard");
+                if (writeJSONToClipboard(source[columnName])) {
+                    Toast.success("copied to clipboard");
+                } else {
+                    Toast.error("could not copy to clipboard");
                 }
-                Toast.success("value saved to clipboard");
             }
         });
         this.addContextMenuHandler("cell-copypaste", "pastevalue", async (event) => {
@@ -234,17 +238,20 @@ export default class MultiMarkerListInput extends ContextMenuManagerMixin(Abstra
             } = event.props[0];
             const index = this.#getElementIndex(rowKey);
             if (index >= 0) {
-                try {
+                const value = await readJSONFromClipboard();
+                if (!isNull(value)) {
                     const currentValue = this.value ?? [];
-                    const cbText = await navigator.clipboard.readText();
-                    const value = JSON.parse(cbText);
                     const newValue = deepClone(currentValue);
                     newValue[this.#activeList][index][columnName] = value;
                     this.value = newValue;
-                } catch {
-                    Toast.error("could not read from clipboard");
+                    this.dispatchEvent(new Event("input", {
+                        bubbles: true,
+                        cancelable: true
+                    }));
+                    Toast.success("pasted from clipboard");
+                } else {
+                    Toast.error("could not paste from clipboard");
                 }
-                Toast.success("value loaded from clipboard");
             }
         });
         this.#gridEl.addEventListener("rows-updated", () => {

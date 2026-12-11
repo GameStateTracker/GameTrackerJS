@@ -1,10 +1,12 @@
-import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
-import Toast from "@emcjs/fe/ui/overlay/message/Toast.js";
-import "@emcjs/fe/ui/form/element/input/string/StringInput.js";
 import "@emcjs/fe/ui/form/button/Button.js";
+import "@emcjs/fe/ui/form/element/input/string/StringInput.js";
+import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
+import Toast from "@emcjs/fe/util/toast/Toast.js";
+
 import SavestateHandler from "../../../savestate/SavestateHandler.js";
 import SavestateManager from "../../../savestate/SavestateManager.js";
 import AbstractSavestateModal from "./AbstractSavestateModal.js";
+
 import TPL from "./SaveSavestateModal.js.html" assert {type: "html"};
 
 // TODO on manual statenameEl value change: unselect list entry
@@ -48,7 +50,7 @@ export default class SaveSavestateModal extends AbstractSavestateModal {
                 }
             }
             await this.busyIndicator.promise(await SavestateHandler.save(stateName));
-            Toast.success(`Saved "${stateName}" successfully.`);
+            Toast.info(`Saved "${stateName}" successfully.`);
             this.dispatchEvent(new Event("submit"));
             this.close();
         });

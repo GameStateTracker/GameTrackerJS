@@ -1,9 +1,11 @@
-import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
-import Toast from "@emcjs/fe/ui/overlay/message/Toast.js";
-import "@emcjs/fe/ui/form/element/input/string/StringInput.js";
 import "@emcjs/fe/ui/form/button/Button.js";
+import "@emcjs/fe/ui/form/element/input/string/StringInput.js";
+import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
+import Toast from "@emcjs/fe/util/toast/Toast.js";
+
 import SavestateHandler from "../../../savestate/SavestateHandler.js";
 import AbstractSavestateModal from "./AbstractSavestateModal.js";
+
 import TPL from "./LoadSavestateModal.js.html" assert {type: "html"};
 
 export default class LoadSavestateModal extends AbstractSavestateModal {

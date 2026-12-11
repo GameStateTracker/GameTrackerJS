@@ -1,12 +1,14 @@
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
+import ToastPosition from "@emcjs/fe/enum/toast/ToastPosition.js";
 import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
-import Toast from "@emcjs/fe/ui/overlay/message/Toast.js";
+import Toast from "@emcjs/fe/util/toast/Toast.js";
+
 import Savestate from "../../../../savestate/Savestate.js";
-import MultiplayerPeer from "./MultiplayerPeer.js";
 import {
     ClientTypes,
     DATA_CHANNEL_NAME, MessageTypes
 } from "../config/MultiplayerConfig.js";
+import MultiplayerPeer from "./MultiplayerPeer.js";
 
 // TODO add EventManager activated when player is hosting
 // should contain all savestate related events
@@ -42,7 +44,10 @@ export default class MultiplayerHost extends MultiplayerPeer {
                 const name = clientData.name;
                 this.#clients.delete(remoteId);
                 this.#reverseLookup.delete(name);
-                Toast.warn(`Multiplayer: "${name}" left`);
+                Toast.warn({
+                    text: `Multiplayer: "${name}" left`,
+                    position: ToastPosition.BOTTOM_CENTER
+                });
                 rtcClient.send(DATA_CHANNEL_NAME, {
                     type: MessageTypes.LEAVE,
                     data: name
@@ -94,7 +99,10 @@ export default class MultiplayerHost extends MultiplayerPeer {
                 return false;
             }
             this.#isRoomVisible = value;
-            Toast.success("Multiplayer: Room visibility changed");
+            Toast.success({
+                text: "Multiplayer: Room visibility changed",
+                position: ToastPosition.BOTTOM_CENTER
+            });
         }
         return true;
     }
@@ -149,7 +157,10 @@ export default class MultiplayerHost extends MultiplayerPeer {
                     name: username
                 });
                 this.#reverseLookup.set(username, remoteId);
-                Toast.info(`Multiplayer: "${username}" joined`);
+                Toast.info({
+                    text: `Multiplayer: "${username}" joined`,
+                    position: ToastPosition.BOTTOM_CENTER
+                });
                 this.#rtcClient.sendButOne(DATA_CHANNEL_NAME, remoteId, {
                     type: MessageTypes.JOIN,
                     data: username

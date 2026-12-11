@@ -1,26 +1,38 @@
-import AbstractFormElement from "@emcjs/fe/ui/form/element/AbstractFormElement.js";
-import FormElementRegistry from "@emcjs/fe/registry/form/FormElementRegistry.js";
-import ContextMenuManagerMixin from "@emcjs/fe/ui/mixin/ContextMenuManagerMixin.js";
-import Toast from "@emcjs/fe/ui/overlay/message/Toast.js";
-import BusyIndicatorManager from "@emcjs/fe/util/busy/BusyIndicatorManager.js";
+import SimpleDataProvider
+    from "@emcjs/core/util/dataprovider/SimpleDataProvider.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+import {isNull} from "@emcjs/core/util/helper/CheckType.js";
 import {
-    deleteAtIndexImmuted, insertAtIndex
+    deleteAtIndexImmuted,
+    insertAtIndex
 } from "@emcjs/core/util/helper/collection/ArrayMutations.js";
-import {registerFocusable} from "@emcjs/fe/util/element/ElementFocusManager.js";
+import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
 import Direction from "@emcjs/fe/enum/Direction.js";
-import SimpleDataProvider from "@emcjs/core/util/dataprovider/SimpleDataProvider.js";
-import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
-import CoordinatesInputModal from "../../../../coordinates/modal/CoordinatesInputModal.js";
-import PosCellContextMenu from "./ctxmnu/PosCellContextMenu.js";
-import NameCellContextMenu from "./ctxmnu/NameCellContextMenu.js";
-import "@emcjs/fe/ui/form/element/input/search/SearchInput.js";
+import FormElementRegistry
+    from "@emcjs/fe/registry/form/FormElementRegistry.js";
+import "@emcjs/fe/ui/dataview/datagrid/DataGrid.js";
 import "@emcjs/fe/ui/form/button/Button.js";
-import "@emcjs/fe/ui/dataview/datagrid/DataGrid.js";
-import "@emcjs/fe/ui/dataview/datagrid/DataGrid.js";
-import TPL from "./ConnectionListInput.js.html" assert {type: "html"};
-import STYLE from "./ConnectionListInput.js.css" assert {type: "css"};
+import AbstractFormElement
+    from "@emcjs/fe/ui/form/element/AbstractFormElement.js";
+import "@emcjs/fe/ui/form/element/input/search/SearchInput.js";
+import ContextMenuManagerMixin
+    from "@emcjs/fe/ui/mixin/ContextMenuManagerMixin.js";
+import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
+import BusyIndicatorManager from "@emcjs/fe/util/busy/BusyIndicatorManager.js";
+import {
+    readJSONFromClipboard,
+    writeJSONToClipboard
+} from "@emcjs/fe/util/Clipboard.js";
+import {registerFocusable} from "@emcjs/fe/util/element/ElementFocusManager.js";
+import Toast from "@emcjs/fe/util/toast/Toast.js";
+
+import CoordinatesInputModal
+    from "../../../../coordinates/modal/CoordinatesInputModal.js";
+import NameCellContextMenu from "./ctxmnu/NameCellContextMenu.js";
+import PosCellContextMenu from "./ctxmnu/PosCellContextMenu.js";
+
+import STYLE from "./ConnectionListInput.js.css" assert { type: "css" };
+import TPL from "./ConnectionListInput.js.html" assert { type: "html" };
 
 export default class ConnectionListInput extends ContextMenuManagerMixin(AbstractFormElement) {
 
@@ -124,13 +136,11 @@ export default class ConnectionListInput extends ContextMenuManagerMixin(Abstrac
             } = event.props[0];
             const source = this.#getElement(rowKey);
             if (source != null) {
-                try {
-                    const cbText = JSON.stringify(source[columnName]);
-                    await navigator.clipboard.writeText(cbText);
-                } catch {
-                    Toast.error("could not write to clipboard");
+                if (writeJSONToClipboard(source[columnName])) {
+                    Toast.success("copied to clipboard");
+                } else {
+                    Toast.error("could not copy to clipboard");
                 }
-                Toast.success("value saved to clipboard");
             }
         });
         this.addContextMenuHandler("pos-cell", "pastevalue", async (event) => {
@@ -139,10 +149,9 @@ export default class ConnectionListInput extends ContextMenuManagerMixin(Abstrac
             } = event.props[0];
             const index = this.#getElementIndex(rowKey);
             if (index >= 0) {
-                try {
+                const value = await readJSONFromClipboard();
+                if (!isNull(value)) {
                     const currentValue = this.value ?? [];
-                    const cbText = await navigator.clipboard.readText();
-                    const value = JSON.parse(cbText);
                     const newValue = deepClone(currentValue);
                     newValue[index][columnName] = value;
                     this.value = newValue;
@@ -150,10 +159,10 @@ export default class ConnectionListInput extends ContextMenuManagerMixin(Abstrac
                         bubbles: true,
                         cancelable: true
                     }));
-                } catch {
-                    Toast.error("could not read from clipboard");
+                    Toast.success("pasted from clipboard");
+                } else {
+                    Toast.error("could not paste from clipboard");
                 }
-                Toast.success("value loaded from clipboard");
             }
         });
         /* --- */

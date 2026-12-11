@@ -1,12 +1,14 @@
-import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
-import Toast from "@emcjs/fe/ui/overlay/message/Toast.js";
 import DateUtil from "@emcjs/core/util/date/DateUtil.js";
-import {createArchive} from "@emcjs/core/util/zip/Deflate.js";
 import FileSystem from "@emcjs/core/util/file/FileSystem.js";
+import {createArchive} from "@emcjs/core/util/zip/Deflate.js";
 import "@emcjs/fe/ui/form/button/Button.js";
+import ModalDialog from "@emcjs/fe/ui/modal/ModalDialog.js";
+import Toast from "@emcjs/fe/util/toast/Toast.js";
+
 import SavestateHandler from "../../../savestate/SavestateHandler.js";
 import SavestateManager from "../../../savestate/SavestateManager.js";
 import AbstractSavestateModal from "./AbstractSavestateModal.js";
+
 import TPL from "./ManageSavestateModal.js.html" assert {type: "html"};
 
 export default class ManageSavestateModal extends AbstractSavestateModal {
@@ -105,29 +107,29 @@ export default class ManageSavestateModal extends AbstractSavestateModal {
                 await ModalDialog.alert("Warning", "Did not find any data to import.");
                 return;
             }
-            let name = "";
-            while (name === "") {
-                name = await ModalDialog.prompt("Import state", `Please enter a new name for the imported state!`, res.data.name);
-                if (name === false) {
+            let stateName = "";
+            while (stateName === "") {
+                stateName = await ModalDialog.prompt("Import state", `Please enter a new name for the imported state!`, res.data.name);
+                if (stateName === false) {
                     return;
                 }
-                if (name === "") {
+                if (stateName === "") {
                     await ModalDialog.alert("Warning", "The state name can not be empty.");
                 }
-                if (await SavestateManager.exists(name)) {
-                    if (!await ModalDialog.confirm("Warning", `The name "${name}" already exists. Do you want to overwrite it?`)) {
-                        name = "";
+                if (await SavestateManager.exists(stateName)) {
+                    if (!await ModalDialog.confirm("Warning", `The name "${stateName}" already exists. Do you want to overwrite it?`)) {
+                        stateName = "";
                     }
                 }
             }
-            res.data.name = name;
+            res.data.name = stateName;
             await SavestateManager.importSavestate(res.data);
-            Toast.info(`State "${name}" imported.`);
+            Toast.info(`State "${stateName}" imported.`);
 
             // load
             if (await ModalDialog.confirm("Load imported state?", "Do you want to load the newly imported state?\nUnsafed changes will be lost!")) {
-                await SavestateHandler.load(name);
-                Toast.success(`State "${name}" loaded.`);
+                await SavestateHandler.load(stateName);
+                Toast.info(`State "${stateName}" loaded.`);
                 this.dispatchEvent(new Event("submit"));
                 this.close();
                 return;
