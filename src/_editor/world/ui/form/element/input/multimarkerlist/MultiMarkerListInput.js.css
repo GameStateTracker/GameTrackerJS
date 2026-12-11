@@ -72,9 +72,8 @@
 }
 
 #grid {
-    flex: 1;
     width: auto;
-    min-height: auto;
+    height: 500px;
     margin: 0px;
     border: none;
     border-radius: 0;
