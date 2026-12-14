@@ -1,22 +1,23 @@
+import {immute} from "@emcjs/core/data/Immutable.js";
 import EntityState from "@emcjs/core/data/state/entity/EntityState.js";
 import {mix} from "@emcjs/core/mixin/Mixin.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import {immute} from "@emcjs/core/data/Immutable.js";
+import {isString} from "@emcjs/core/util/helper/CheckType.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {getStringOrDefault} from "@emcjs/core/util/helper/GetType.js";
-import {isString} from "@emcjs/core/util/helper/CheckType.js";
 import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
-import Savestate from "../../../savestate/Savestate.js";
-import StateDataEventManager from "../../../util/StateDataEventManager.js";
+
+import WorldResource, {getGatewayIn} from "../../../data/resource/WorldResource.js";
 import AccessStateEnum from "../../../enum/AccessStateEnum.js";
-import Logic from "../../../util/logic/Logic.js";
+import Savestate from "../../../savestate/Savestate.js";
 import AreaStateManager from "../../../statemanager/world/area/AreaStateManager.js";
 import EntranceStateManager from "../../../statemanager/world/entrance/EntranceStateManager.js";
-import {emptyState} from "../EmptyState.js";
-import StateVisibilityMixin from "../../mixins/StateVisibilityMixin.js";
-import StateFilterMixin from "../../mixins/StateFilterMixin.js";
-import WorldResource, {getGatewayIn} from "../../../data/resource/WorldResource.js";
 import {getDefaultAccess} from "../../../util/helper/ListAccessHelper.js";
+import Logic from "../../../util/logic/Logic.js";
+import StateDataEventManager from "../../../util/StateDataEventManager.js";
+import StateFilterMixin from "../../mixins/StateFilterMixin.js";
+import StateVisibilityMixin from "../../mixins/StateVisibilityMixin.js";
+import {emptyState} from "../EmptyState.js";
 
 const CONFIG = WorldResource.get("config");
 const GATEWAYS_VARIANTS = CONFIG.gateways?.variants;
@@ -148,17 +149,12 @@ export default class DefaultExitState extends BaseClass {
         this.setLogicData("$IS_AVAILABLE", this.access.value === AccessStateEnum.AVAILABLE);
         this.setLogicData("$IS_POSSIBLE", this.access.value === AccessStateEnum.POSSIBLE);
         this.setLogicData("$IS_UNAVAILABLE", this.access.value === AccessStateEnum.UNAVAILABLE);
+        Logic.addEventListener("clear", () => {
+            this.#updateReachable(false);
+        });
         Logic.addEventListener("change", () => {
             const reachable = getReachable(logicAccess);
-            if (reachable != this.#reachable) {
-                this.#reachable = reachable;
-                /* access */
-                this.refreshAccess();
-                // external
-                const ev = new Event("reachable");
-                ev.value = reachable;
-                this.dispatchEvent(ev);
-            }
+            this.#updateReachable(reachable);
         });
 
         this.#init();
@@ -181,6 +177,18 @@ export default class DefaultExitState extends BaseClass {
         ev.value = this.#area?.access ?? this.#access;
         this.dispatchEvent(ev);
     });
+
+    #updateReachable(reachable) {
+        reachable = !!reachable;
+        if (reachable != this.#reachable) {
+            this.#reachable = reachable;
+            this.refreshAccess();
+            // external
+            const ev = new Event("reachable");
+            ev.value = reachable;
+            this.dispatchEvent(ev);
+        }
+    }
 
     checkVisibility = debounce(() => {
         const value = this.visible && !this.filtered;

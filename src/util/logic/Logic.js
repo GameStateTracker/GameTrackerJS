@@ -1,7 +1,8 @@
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import LogicGraph from "@emcjs/logic/processor/LogicGraph.js";
-import SettingsObserver from "../observer/SettingsObserver.js";
+
 import LogicValueAliasesResource from "../../data/resource/LogicValueAliasesResource.js";
+import SettingsObserver from "../observer/SettingsObserver.js";
 
 const logicDebugObserver = new SettingsObserver("debug_logic");
 
@@ -35,9 +36,15 @@ class Logic extends EventTarget {
         }
     });
 
+    #clearGraph() {
+        LOGIC_PROCESSOR.clearGraph();
+        const ev = new Event("clear");
+        this.dispatchEvent(ev);
+    }
+
     setLogic(logic, root) {
         if (logic) {
-            LOGIC_PROCESSOR.clearGraph();
+            this.#clearGraph();
             LOGIC_PROCESSOR.load(logic);
             if (root != null) {
                 this.#callLogic(root);

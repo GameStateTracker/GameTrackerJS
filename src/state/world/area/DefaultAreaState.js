@@ -1,22 +1,23 @@
-import {mix} from "@emcjs/core/mixin/Mixin.js";
 import EntityState from "@emcjs/core/data/state/entity/EntityState.js";
+import {mix} from "@emcjs/core/mixin/Mixin.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
+import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
+
+import AccessStateEnum from "../../../enum/AccessStateEnum.js";
 import Savestate from "../../../savestate/Savestate.js";
+import MultiStateListHandler from "../../../util/handler/MultiStateListHandler.js";
 // import OptionsStorage from "../../../savestate/storage/OptionsStorage.js";
 import StateListHandler from "../../../util/handler/StateListHandler.js";
-import MultiStateListHandler from "../../../util/handler/MultiStateListHandler.js";
-import SettingsObserver from "../../../util/observer/SettingsObserver.js";
-import Logic from "../../../util/logic/Logic.js";
-import StateVisibilityMixin from "../../mixins/StateVisibilityMixin.js";
-import StateFilterMixin from "../../mixins/StateFilterMixin.js";
-import StateAccessPenetrationMixin from "../../mixins/StateAccessPenetrationMixin.js";
-import StateListContentsMixin from "../../mixins/StateListContentsMixin.js";
-import AccessStateEnum from "../../../enum/AccessStateEnum.js";
 import {
     getDefaultAccess, getMultiListAccess
 } from "../../../util/helper/ListAccessHelper.js";
+import Logic from "../../../util/logic/Logic.js";
+import SettingsObserver from "../../../util/observer/SettingsObserver.js";
+import StateAccessPenetrationMixin from "../../mixins/StateAccessPenetrationMixin.js";
+import StateFilterMixin from "../../mixins/StateFilterMixin.js";
+import StateListContentsMixin from "../../mixins/StateListContentsMixin.js";
+import StateVisibilityMixin from "../../mixins/StateVisibilityMixin.js";
 
 const unknownArealistNeedAllObserver = new SettingsObserver("unknown_arealist_need_all");
 
@@ -74,15 +75,12 @@ export default class DefaultAreaState extends BaseClass {
         this.setLogicData("$IS_POSSIBLE", this.access.value === AccessStateEnum.POSSIBLE);
         this.setLogicData("$IS_UNAVAILABLE", this.access.value === AccessStateEnum.UNAVAILABLE);
         this.#reachable = !!Logic.getValue(logicAccess);
+        Logic.addEventListener("clear", () => {
+            this.#updateReachable(false);
+        });
         Logic.addEventListener("change", () => {
-            const reachable = !!Logic.getValue(logicAccess);
-            if (reachable != this.#reachable) {
-                this.#reachable = reachable;
-                // external
-                const ev = new Event("reachable");
-                ev.value = reachable;
-                this.dispatchEvent(ev);
-            }
+            const reachable = Logic.getValue(logicAccess);
+            this.#updateReachable(reachable);
         });
 
         /* UNKNOWN LIST BEHAVIOR CHANGE */
@@ -110,6 +108,17 @@ export default class DefaultAreaState extends BaseClass {
             this.checkVisibility();
         });
         this.checkVisibility();
+    }
+
+    #updateReachable(reachable) {
+        reachable = !!reachable;
+        if (reachable != this.#reachable) {
+            this.#reachable = reachable;
+            // external
+            const ev = new Event("reachable");
+            ev.value = reachable;
+            this.dispatchEvent(ev);
+        }
     }
 
     checkVisibility = debounce(() => {

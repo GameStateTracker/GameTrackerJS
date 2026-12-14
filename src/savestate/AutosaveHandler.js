@@ -1,12 +1,12 @@
+import DateUtil from "@emcjs/core/util/date/DateUtil.js";
 // frameworks
 import {debounce} from "@emcjs/core/util/Debouncer.js";
-import DateUtil from "@emcjs/core/util/date/DateUtil.js";
 import IDBStorage from "@emcjs/fe/data/storage/IDBStorage.js";
 
 import VersionData from "../data/VersionData.js";
+import SettingsObserver from "../util/observer/SettingsObserver.js";
 import Savestate from "./Savestate.js";
 import SavestateHandler from "./SavestateHandler.js";
-import SettingsObserver from "../util/observer/SettingsObserver.js";
 
 const autosaveTimeObserver = new SettingsObserver("autosave_time");
 const autosaveAmountObserver = new SettingsObserver("autosave_amount");
@@ -14,18 +14,12 @@ const autosaveAmountObserver = new SettingsObserver("autosave_amount");
 const STORAGE = new IDBStorage("savestates");
 
 let autosaveTimeTrigger = false;
-let autosaveDirtyTrigger = false;
+let autosaveDirtyTrigger = SavestateHandler.isDirty();
 let lastAutoSave = new Date();
 let autosaveTimeout = null;
 
 function sortStates(a, b) {
-    if (a < b) {
-        return 1;
-    } else if (a > b) {
-        return -1;
-    } else {
-        return 0;
-    }
+    return b.timestamp - a.timestamp;
 }
 
 const registerAutosaveTimer = debounce(() => {
@@ -47,19 +41,20 @@ const registerAutosaveTimer = debounce(() => {
 
 async function removeOverflowAutosaves() {
     const saves = await STORAGE.getAll();
-    const keys = Object.keys(saves);
-    const stateKeys = [];
-    for (const key of keys) {
-        if (saves[key].autosave) {
-            stateKeys.push(key);
+    const entries = Object.entries(saves);
+    const stateStats = [];
+    for (const [key, value] of entries) {
+        if (value.autosave) {
+            stateStats.push({
+                key,
+                timestamp: value.timestamp
+            });
         }
     }
-    stateKeys.sort(sortStates);
-    while (stateKeys.length > 0 && stateKeys.length >= autosaveAmountObserver.value) {
-        const key = stateKeys.pop();
-        if (saves[key].autosave) {
-            await STORAGE.delete(key);
-        }
+    stateStats.sort(sortStates);
+    while (stateStats.length > 0 && stateStats.length >= autosaveAmountObserver.value) {
+        const {key} = stateStats.pop();
+        await STORAGE.delete(key);
     }
 }
 

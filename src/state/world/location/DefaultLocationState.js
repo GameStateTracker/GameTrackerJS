@@ -1,18 +1,19 @@
-import {mix} from "@emcjs/core/mixin/Mixin.js";
-import EntityState from "@emcjs/core/data/state/entity/EntityState.js";
-import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {immute} from "@emcjs/core/data/Immutable.js";
-import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
+import EntityState from "@emcjs/core/data/state/entity/EntityState.js";
+import {mix} from "@emcjs/core/mixin/Mixin.js";
+import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
-import Savestate from "../../../savestate/Savestate.js";
-import Logic from "../../../util/logic/Logic.js";
+import BufferedStorageObserver from "@emcjs/core/util/observer/data/storage/BufferedStorageObserver.js";
+
 import AccessStateEnum from "../../../enum/AccessStateEnum.js";
+import Savestate from "../../../savestate/Savestate.js";
 import ItemStateManager from "../../../statemanager/item/ItemStateManager.js";
-import StateVisibilityMixin from "../../mixins/StateVisibilityMixin.js";
-import StateFilterMixin from "../../mixins/StateFilterMixin.js";
 import {getDefaultAccess} from "../../../util/helper/ListAccessHelper.js";
-import ExcludedLocationMixin from "../mixin/ExcludedLocationMixin.js";
+import Logic from "../../../util/logic/Logic.js";
 import StateAccessFilterMixin from "../../mixins/StateAccessFilterMixin.js";
+import StateFilterMixin from "../../mixins/StateFilterMixin.js";
+import StateVisibilityMixin from "../../mixins/StateVisibilityMixin.js";
+import ExcludedLocationMixin from "../mixin/ExcludedLocationMixin.js";
 
 const STORAGES = {
     locations: Savestate.getStorage("locations"),
@@ -91,16 +92,12 @@ export default class DefaultLocationState extends BaseClass {
         /* LOGIC */
         const logicAccess = props.logicAccess ?? "";
         this.#reachable = !!Logic.getValue(logicAccess);
+        Logic.addEventListener("clear", () => {
+            this.#updateReachable(false);
+        });
         Logic.addEventListener("change", () => {
-            const reachable = !!Logic.getValue(logicAccess);
-            if (reachable != this.#reachable) {
-                this.#reachable = reachable;
-                this.refreshAccess();
-                // external
-                const ev = new Event("reachable");
-                ev.value = reachable;
-                this.dispatchEvent(ev);
-            }
+            const reachable = Logic.getValue(logicAccess);
+            this.#updateReachable(reachable);
         });
 
         /* EVENT */
@@ -132,6 +129,18 @@ export default class DefaultLocationState extends BaseClass {
         this.setLogicData("$IS_AVAILABLE", this.#access.value === AccessStateEnum.AVAILABLE);
         this.setLogicData("$IS_POSSIBLE", false);
         this.setLogicData("$IS_UNAVAILABLE", this.#access.value === AccessStateEnum.UNAVAILABLE);
+    }
+
+    #updateReachable(reachable) {
+        reachable = !!reachable;
+        if (reachable != this.#reachable) {
+            this.#reachable = reachable;
+            this.refreshAccess();
+            // external
+            const ev = new Event("reachable");
+            ev.value = reachable;
+            this.dispatchEvent(ev);
+        }
     }
 
     checkVisibility = debounce(() => {
