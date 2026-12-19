@@ -182,6 +182,10 @@ export default class ManageSavestateModal extends AbstractSavestateModal {
         await super.show(activeState);
     }
 
+    initialFocus() {
+        this.#savestateListEl.focus();
+    }
+
 }
 
 customElements.define("gt-modal-savestate-manage", ManageSavestateModal);

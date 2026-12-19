@@ -65,6 +65,10 @@ export default class LoadSavestateModal extends AbstractSavestateModal {
         await super.show(activeState);
     }
 
+    initialFocus() {
+        this.#savestateListEl.focus();
+    }
+
 }
 
 customElements.define("gt-modal-savestate-load", LoadSavestateModal);

@@ -1,13 +1,15 @@
-import CustomElement from "@emcjs/fe/ui/element/CustomElement.js";
 import SimpleDataProvider from "@emcjs/core/util/dataprovider/SimpleDataProvider.js";
 import {isEqual} from "@emcjs/core/util/helper/Comparator.js";
 import {parseJSON} from "@emcjs/core/util/json/JSON.js";
 import "@emcjs/fe/ui/dataview/datalist/DataListSelect.js";
+import CustomElement from "@emcjs/fe/ui/element/CustomElement.js";
 import "@emcjs/fe/ui/form/element/components/searchheader/SearchHeader.js";
+
 import SavestateManager from "../../../../savestate/SavestateManager.js";
 import SavestateListEntry from "./components/SavestateListEntry.js";
-import TPL from "./SavestateList.js.html" assert {type: "html"};
+
 import STYLE from "./SavestateList.js.css" assert {type: "css"};
+import TPL from "./SavestateList.js.html" assert {type: "html"};
 
 export default class SavestateList extends CustomElement {
 
@@ -116,6 +118,10 @@ export default class SavestateList extends CustomElement {
             });
         }
         this.#dataManager.setSource(data);
+    }
+
+    focus() {
+        this.#searchHeaderEl.focus();
     }
 
 }
