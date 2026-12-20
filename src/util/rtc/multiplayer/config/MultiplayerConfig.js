@@ -1,5 +1,5 @@
-import {isStringNotEmpty} from "@emcjs/core/util/helper/CheckType.js";
 import Enum from "@emcjs/core/enum/Enum.js";
+import {isStringNotEmpty} from "@emcjs/core/util/helper/CheckType.js";
 
 export const PING_CHANNEL_NAME = "ping";
 
@@ -9,6 +9,7 @@ export const DEFAULT_STORAGES = [
     "items",
     "locations",
     "exitBindings",
+    "areaActiveLists",
     "areaHints",
     "locationItems",
     "startItems",
