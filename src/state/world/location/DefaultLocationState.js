@@ -92,7 +92,7 @@ export default class DefaultLocationState extends BaseClass {
         /* LOGIC */
         const logicAccess = props.logicAccess ?? "";
         this.#reachable = !!Logic.getValue(logicAccess);
-        Logic.addEventListener("clear", () => {
+        Logic.addEventListener("init", () => {
             this.#updateReachable(false);
         });
         Logic.addEventListener("change", () => {

@@ -75,7 +75,7 @@ export default class DefaultAreaState extends BaseClass {
         this.setLogicData("$IS_POSSIBLE", this.access.value === AccessStateEnum.POSSIBLE);
         this.setLogicData("$IS_UNAVAILABLE", this.access.value === AccessStateEnum.UNAVAILABLE);
         this.#reachable = !!Logic.getValue(logicAccess);
-        Logic.addEventListener("clear", () => {
+        Logic.addEventListener("init", () => {
             this.#updateReachable(false);
         });
         Logic.addEventListener("change", () => {

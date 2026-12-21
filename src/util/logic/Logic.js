@@ -36,16 +36,11 @@ class Logic extends EventTarget {
         }
     });
 
-    #clearGraph() {
-        LOGIC_PROCESSOR.clearGraph();
-        const ev = new Event("clear");
-        this.dispatchEvent(ev);
-    }
-
     setLogic(logic, root) {
         if (logic) {
-            this.#clearGraph();
             LOGIC_PROCESSOR.load(logic);
+            const ev = new Event("init");
+            this.dispatchEvent(ev);
             if (root != null) {
                 this.#callLogic(root);
             }
