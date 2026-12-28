@@ -1,24 +1,29 @@
-
 import CustomElement from "@emcjs/fe/ui/element/CustomElement.js";
 import ContextMenuManagerMixin from "@emcjs/fe/ui/mixin/ContextMenuManagerMixin.js";
-import ExitStateManager from "../../../../statemanager/world/exit/ExitStateManager.js";
-import StateDataEventManagerMixin from "../../../mixin/StateDataEventManagerMixin.js";
-import Badge from "../../../Badge.js";
-import ExitChoiceContextMenu from "../../../ctxmenu/ExitChoiceContextMenu.js";
-import ExitBindingContextMenu from "../../../ctxmenu/ExitBindingContextMenu.js";
-import Language from "../../../../util/Language.js";
+
 import DefaultAreaState from "../../../../state/world/area/DefaultAreaState.js";
 import WorldListState from "../../../../state/world/WorldListState.js";
-import TPL from "./ExitChoice.js.html" assert {type: "html"};
+import ExitStateManager from "../../../../statemanager/world/exit/ExitStateManager.js";
+import Language from "../../../../util/Language.js";
+import "../../../Badge.js";
+import ExitBindingContextMenu from "../../../ctxmenu/ExitBindingContextMenu.js";
+import ExitChoiceContextMenu from "../../../ctxmenu/ExitChoiceContextMenu.js";
+import StateDataEventManagerMixin from "../../../mixin/StateDataEventManagerMixin.js";
+
 import STYLE from "./ExitChoice.js.css" assert {type: "css"};
+import TPL from "./ExitChoice.js.html" assert {type: "html"};
 
 // TODO use i18n-label instead of apply label method
 export default class ExitChoice extends ContextMenuManagerMixin(StateDataEventManagerMixin(CustomElement)) {
+
+    #badgeEl;
 
     constructor() {
         super();
         TPL.apply(this.shadowRoot);
         STYLE.apply(this.shadowRoot);
+        /* --- */
+        this.#badgeEl = this.shadowRoot.getElementById("badge");
         /* --- */
         this.registerStateHandler("visibility", (event) => {
             this.hidden = !event.value;
@@ -87,11 +92,8 @@ export default class ExitChoice extends ContextMenuManagerMixin(StateDataEventMa
         /* value */
         this.value = "";
         /* badge */
-        const badge = this.shadowRoot.getElementById("badge");
-        if (badge instanceof Badge) {
-            badge.typeIcon = null;
-            badge.setFilterData({});
-        }
+        this.#badgeEl.typeIcon = null;
+        this.#badgeEl.setFilterData({});
         /* visible */
         this.hidden = true;
     }
@@ -101,11 +103,8 @@ export default class ExitChoice extends ContextMenuManagerMixin(StateDataEventMa
         /* value */
         this.value = state.value ?? "";
         /* badge */
-        const badge = this.shadowRoot.getElementById("badge");
-        if (badge instanceof Badge) {
-            badge.typeIcon = state.props.icon;
-            badge.setFilterData(state.props.filter);
-        }
+        this.#badgeEl.typeIcon = state.props.icon;
+        this.#badgeEl.setFilterData(state.props.filter);
         /* visible */
         this.hidden = !state.isVisible();
     }
@@ -147,7 +146,7 @@ export default class ExitChoice extends ContextMenuManagerMixin(StateDataEventMa
     }
 
     static get observedAttributes() {
-        return ["ref", "value"];
+        return ["ref", "value", "access"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
@@ -176,6 +175,9 @@ export default class ExitChoice extends ContextMenuManagerMixin(StateDataEventMa
                     const event = new Event("change");
                     event.value = newValue;
                     this.dispatchEvent(event);
+                } break;
+                case "access": {
+                    this.#badgeEl.access = this.access;
                 } break;
             }
         }

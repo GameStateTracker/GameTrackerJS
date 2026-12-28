@@ -39,6 +39,7 @@
     width: 50px;
     flex-grow: 0;
     flex-shrink: 0;
+    font-size: 1em;
 }
 
 #value:empty::after {

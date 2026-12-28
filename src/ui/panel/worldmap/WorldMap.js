@@ -1,21 +1,23 @@
 import {mix} from "@emcjs/core/mixin/Mixin.js";
-import Panel from "@emcjs/fe/ui/layout/Panel.js";
 import "@emcjs/fe/ui/i18n/I18nLabel.js";
 import "@emcjs/fe/ui/i18n/I18nTooltip.js";
+import "@emcjs/fe/ui/icon/FontIcon.js";
+import Panel from "@emcjs/fe/ui/layout/Panel.js";
 
 import WorldListState from "../../../state/world/WorldListState.js";
 import AreaStateManager from "../../../statemanager/world/area/AreaStateManager.js";
-import StateDataEventManagerMixin from "../../mixin/StateDataEventManagerMixin.js";
 import SettingsObserver from "../../../util/observer/SettingsObserver.js";
 import "../../button/FilterMenuButton.js";
 import "../../button/HintButton.js";
-import "./components/WorldMapView.js";
-import "./components/settings/WorldMapSettingsPanel.js";
-import "./components/WorldMapTitle.js";
+import StateDataEventManagerMixin from "../../mixin/StateDataEventManagerMixin.js";
 import "./components/metaarea/WorldMapMetaAreaButton.js";
 import "./components/metaarea/WorldMapMetaAreaView.js";
-import TPL from "./WorldMap.js.html" assert {type: "html"};
+import "./components/settings/WorldMapSettingsPanel.js";
+import "./components/WorldMapTitle.js";
+import "./components/WorldMapView.js";
+
 import STYLE from "./WorldMap.js.css" assert {type: "css"};
+import TPL from "./WorldMap.js.html" assert {type: "html"};
 
 const showDetailedMapsObserver = new SettingsObserver("show_detailed_maps");
 const mapPanSnapMagnetForce = new SettingsObserver("map_pan_snap_magnet_force");

@@ -1,26 +1,28 @@
-// frameworks
-import ElementManager from "@emcjs/fe/util/element/ElementManager.js";
+import {debounce} from "@emcjs/core/util/Debouncer.js";
 import EventMultiTargetManager from "@emcjs/core/util/event/EventMultiTargetManager.js";
 import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
-import BusyIndicatorManager from "@emcjs/fe/util/busy/BusyIndicatorManager.js";
+import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+import i18n from "@emcjs/core/util/I18n.js";
+import CharacterSearch from "@emcjs/core/util/search/CharacterSearch.js";
+import "@emcjs/fe/ui/form/element/input/search/SearchInput.js";
 import Panel from "@emcjs/fe/ui/layout/Panel.js";
+import BusyIndicatorManager from "@emcjs/fe/util/busy/BusyIndicatorManager.js";
+// frameworks
+import ElementManager from "@emcjs/fe/util/element/ElementManager.js";
+import {getInnerText} from "@emcjs/fe/util/node/ExtractText.js";
 import {
     nodeTextComparator,
     sortChildren
 } from "@emcjs/fe/util/node/NodeListSort.js";
-import {getInnerText} from "@emcjs/fe/util/node/ExtractText.js";
-import {debounce} from "@emcjs/core/util/Debouncer.js";
-import i18n from "@emcjs/core/util/I18n.js";
-import SearchEvery from "@emcjs/core/util/search/SearchEvery.js";
-import "@emcjs/fe/ui/form/element/input/search/SearchInput.js";
-import UIRegistry from "../../../registry/UIRegistry.js";
+
 import WorldResource from "../../../data/resource/WorldResource.js";
+import UIRegistry from "../../../registry/UIRegistry.js";
 import LocationStateManager from "../../../statemanager/world/location/LocationStateManager.js";
 import SettingsObserver from "../../../util/observer/SettingsObserver.js";
 import "./components/entries/LocationListLocation.js";
-import TPL from "./LocationList.js.html" assert {type: "html"};
+
 import STYLE from "./LocationList.js.css" assert {type: "css"};
-import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
+import TPL from "./LocationList.js.html" assert {type: "html"};
 
 const locationistSortedObserver = new SettingsObserver("sort_locationlist_by_access");
 
@@ -60,7 +62,7 @@ export default class LocationList extends Panel {
             const all = this.querySelectorAll("[ref]");
             const searchValue = this.#searchEl.value;
             if (searchValue) {
-                const regEx = new SearchEvery(searchValue);
+                const regEx = new CharacterSearch(searchValue);
                 for (const el of all) {
                     const value = el.dataset.filtervalue ?? getInnerText(el);
                     if (regEx.test(value)) {

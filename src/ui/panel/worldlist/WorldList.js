@@ -2,8 +2,10 @@ import {mix} from "@emcjs/core/mixin/Mixin.js";
 import {debounce} from "@emcjs/core/util/Debouncer.js";
 import {deepClone} from "@emcjs/core/util/helper/DeepClone.js";
 import "@emcjs/fe/ui/i18n/I18nLabel.js";
+import "@emcjs/fe/ui/icon/FontIcon.js";
 import Panel from "@emcjs/fe/ui/layout/Panel.js";
 import ElementManager from "@emcjs/fe/util/element/ElementManager.js";
+
 import UIRegistry from "../../../registry/UIRegistry.js";
 import WorldListState from "../../../state/world/WorldListState.js";
 import AreaStateManager from "../../../statemanager/world/area/AreaStateManager.js";
@@ -11,11 +13,12 @@ import SettingsObserver from "../../../util/observer/SettingsObserver.js";
 import "../../button/FilterMenuButton.js";
 import "../../button/HintButton.js";
 import StateDataEventManagerMixin from "../../mixin/StateDataEventManagerMixin.js";
-import "./components/button/Button.js";
+import "./components/button/WorldListButton.js";
 import "./components/entries/Area.js";
 import "./components/entries/Collection.js";
 import "./components/entries/Exit.js";
 import "./components/entries/Location.js";
+
 import STYLE from "./WorldList.js.css" assert { type: "css" };
 import TPL from "./WorldList.js.html" assert { type: "html" };
 
@@ -162,11 +165,9 @@ export default class WorldList extends BaseClass {
                     const state = AreaStateManager.get(this.ref);
                     this.switchState(state);
                     /* back button */
-                    if (this.#backEl != null) {
-                        this.#backEl.classList.toggle("hidden", WorldListState.isDefault);
-                        if (worldListSortedObserver.value) {
-                            this.#elementManager.registerSortFunction(WorldListState.isDefault ? null : this.#sortFunction);
-                        }
+                    this.#backEl.classList.toggle("hidden", WorldListState.isDefault);
+                    if (worldListSortedObserver.value) {
+                        this.#elementManager.registerSortFunction(WorldListState.isDefault ? null : this.#sortFunction);
                     }
                     /* scroll */
                     const bodyEl = this.shadowRoot.getElementById("body");

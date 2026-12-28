@@ -1,4 +1,9 @@
 <div id="title">
+    <emc-i18n-tooltip i18n-tooltip="To World Overview">
+        <div id="back">
+            <emc-font-icon icon="long-arrow-left"></emc-font-icon>
+        </div>
+    </emc-i18n-tooltip>
     <emc-i18n-label id="text"></emc-i18n-label>
     <gt-hintbutton class="button" id="hint">
     </gt-hintbutton>
@@ -6,7 +11,6 @@
     </gt-filtermenubutton>
 </div>
 <div id="body">
-    <gt-worldlist-button id="back" class="button" icon="←" text="To World Overview"></gt-worldlist-button>
     <div id="list">
         <slot></slot>
     </div>

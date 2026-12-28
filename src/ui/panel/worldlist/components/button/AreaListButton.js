@@ -4,11 +4,11 @@ import EventTargetManager from "@emcjs/core/util/event/EventTargetManager.js";
 
 import WorldStateManagerRegistry from "../../../../../statemanager/WorldStateManagerRegistry.js";
 import StateDataEventManagerMixin from "../../../../mixin/StateDataEventManagerMixin.js";
-import WorldListButton from "./Button.js";
+import WorldListButton from "./WorldListButton.js";
 
 const BaseClass = mix(WorldListButton).with(StateDataEventManagerMixin);
 
-export default class WorldListAreaListButton extends BaseClass {
+export default class AreaListButton extends BaseClass {
 
     #listHandler = null;
 
@@ -98,4 +98,4 @@ export default class WorldListAreaListButton extends BaseClass {
 
 }
 
-customElements.define("gt-worldlist-button-arealist", WorldListAreaListButton);
+customElements.define("gt-worldlist-button-arealist", AreaListButton);

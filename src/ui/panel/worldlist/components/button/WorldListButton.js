@@ -1,7 +1,7 @@
-
 import WorldListEntry from "../abstract/Entry.js";
-// import TPL from "./Button.js.html" assert {type: "html"};
-import STYLE from "./Button.js.css" assert {type: "css"};
+
+// import TPL from "./WorldListButton.js.html" assert {type: "html"};
+import STYLE from "./WorldListButton.js.css" assert {type: "css"};
 
 export default class WorldListButton extends WorldListEntry {
 
